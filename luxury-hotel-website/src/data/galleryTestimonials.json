@@ -1,0 +1,70 @@
+{
+  "gallery": [
+    {
+      "id": "sanctuary-courtyard",
+      "title": "Sunlit Courtyard Arrival",
+      "category": "Architecture & Grounds",
+      "image": "/images/hero-resort.jpg",
+      "imageAlt": "Placeholder view of the sunlit limestone resort courtyard framed by warm arches",
+      "aspect": "tall"
+    },
+    {
+      "id": "ivory-sanctuary-lounge",
+      "title": "The Ivory Terrace Pavilion",
+      "category": "Sanctuary Spaces",
+      "image": "/images/intro-sanctuary.jpg",
+      "imageAlt": "Placeholder view of an open-air ivory lounge terrace overlooking tranquil gardens",
+      "aspect": "wide"
+    },
+    {
+      "id": "ivory-residence-suite",
+      "title": "Ivory Linen Residence",
+      "category": "Suites & Villas",
+      "image": "/images/room-ivory-suite.jpg",
+      "imageAlt": "Placeholder interior of a serene guest suite in soft ivory tones and natural timber",
+      "aspect": "square"
+    },
+    {
+      "id": "stillness-thermal-spa",
+      "title": "Stillness Thermal Baths",
+      "category": "Wellness & Spa",
+      "image": "/images/facility-spa.jpg",
+      "imageAlt": "Placeholder view of calm stone thermal pools illuminated by diffused morning light",
+      "aspect": "square"
+    },
+    {
+      "id": "twilight-garden-pavilion",
+      "title": "Lantern Garden Pavilion",
+      "category": "Weddings & Gatherings",
+      "image": "/images/events-pavilion.jpg",
+      "imageAlt": "Placeholder view of a private garden pavilion arranged for an evening celebration",
+      "aspect": "wide"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "demo-quote-01",
+      "demoLabel": "Demo Sample · Placeholder Quote",
+      "guestLabel": "Sample Guest Story 01",
+      "stayType": "Suite Stay Demonstration",
+      "quote": "Placeholder reflection illustrating morning stillness on a private limestone terrace, warm attentive service, and unhurried coastal light.",
+      "rating": 5
+    },
+    {
+      "id": "demo-quote-02",
+      "demoLabel": "Demo Sample · Placeholder Quote",
+      "guestLabel": "Sample Guest Story 02",
+      "stayType": "Wellness Retreat Demonstration",
+      "quote": "Placeholder reflection showcasing quiet thermal spa rituals, botanical tea lounges, and restorative architectural calm throughout the grounds.",
+      "rating": 5
+    },
+    {
+      "id": "demo-quote-03",
+      "demoLabel": "Demo Sample · Placeholder Quote",
+      "guestLabel": "Sample Guest Story 03",
+      "stayType": "Private Gathering Demonstration",
+      "quote": "Placeholder reflection highlighting intimate twilight dining in the garden pavilion with seamless coordination and understated warmth.",
+      "rating": 5
+    }
+  ]
+}

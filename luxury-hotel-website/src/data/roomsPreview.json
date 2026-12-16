@@ -1,0 +1,41 @@
+[
+  {
+    "id": "room-ivory-horizon-suite",
+    "slug": "ivory-horizon-suite",
+    "category": "Signature Suite · Demo Category",
+    "title": "Ivory Horizon Suite",
+    "description": "Configurable room overview placeholder highlighting sun-washed limestone surfaces, soft linen drapery, and an open terrace overlooking serene coastal horizons.",
+    "size": "68 sq m · Demo Spec",
+    "occupancy": "Up to 2 Guests · Demo",
+    "placeholderRateLabel": "From $420 / night · Demo Rate",
+    "isPlaceholder": true,
+    "image": "/images/room-ivory-suite.jpg",
+    "imageAlt": "Sunlit luxury suite placeholder featuring warm ivory tones, tailored natural linen bedding, and a serene private terrace"
+  },
+  {
+    "id": "room-garden-pavilion-villa",
+    "slug": "garden-pavilion-villa",
+    "category": "Private Villa · Demo Category",
+    "title": "Garden Pavilion Villa",
+    "description": "Configurable villa overview placeholder designed around an indoor-outdoor courtyard, travertine soaking bath, and shaded botanical lounge deck.",
+    "size": "115 sq m · Demo Spec",
+    "occupancy": "Up to 3 Guests · Demo",
+    "placeholderRateLabel": "From $680 / night · Demo Rate",
+    "isPlaceholder": true,
+    "image": "/images/room-garden-villa.jpg",
+    "imageAlt": "Private garden villa placeholder with warm wood louvers, travertine courtyard, and tranquil foliage backdrop"
+  },
+  {
+    "id": "room-bronze-terrace-penthouse",
+    "slug": "bronze-terrace-penthouse",
+    "category": "Penthouse Residence · Demo Category",
+    "title": "Bronze Terrace Penthouse",
+    "description": "Configurable penthouse placeholder featuring panoramic glass elevations, bespoke bronze accents, dining salon, and an expansive sunset sky terrace.",
+    "size": "165 sq m · Demo Spec",
+    "occupancy": "Up to 4 Guests · Demo",
+    "placeholderRateLabel": "From $1,150 / night · Demo Rate",
+    "isPlaceholder": true,
+    "image": "/images/room-horizon-penthouse.jpg",
+    "imageAlt": "Top-floor penthouse residence placeholder with muted bronze accents, expansive glass windows, and sunset terrace seating"
+  }
+]

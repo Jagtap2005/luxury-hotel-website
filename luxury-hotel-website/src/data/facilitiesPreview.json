@@ -1,0 +1,29 @@
+[
+  {
+    "id": "thermal-spa-sanctuary",
+    "category": "Wellness Placeholder",
+    "title": "Thermal Spa Sanctuary",
+    "description": "Configurable amenity placeholder for quiet thermal soaking pools, private botanical treatment suites, and unhurried restorative rituals tailored to each guest stay.",
+    "placeholderNote": "Configurable amenity placeholder",
+    "image": "/images/facility-spa.jpg",
+    "imageAlt": "Sunlit thermal spa sanctuary placeholder with travertine stone and warm linen lounging"
+  },
+  {
+    "id": "infinity-horizon-pool",
+    "category": "Leisure Placeholder",
+    "title": "Infinity Horizon Pool",
+    "description": "Configurable amenity placeholder for a tranquil horizon-edge pool deck, shaded limestone cabanas, and light poolside refreshment service from morning to dusk.",
+    "placeholderNote": "Configurable amenity placeholder",
+    "image": "/images/facility-pool.jpg",
+    "imageAlt": "Infinity horizon pool placeholder framed by warm stone terraces and soft coastal light"
+  },
+  {
+    "id": "botanical-dining-pavilion",
+    "category": "Culinary Placeholder",
+    "title": "Botanical Dining Pavilion",
+    "description": "Configurable amenity placeholder for seasonal tasting menus, open-air garden terrace tables, and curated cellar pairings in an intimate architectural setting.",
+    "placeholderNote": "Configurable amenity placeholder",
+    "image": "/images/facility-dining.jpg",
+    "imageAlt": "Botanical dining pavilion placeholder with warm wood tables and soft ambient candlelight"
+  }
+]

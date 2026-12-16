@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Design Tokens — Quiet Luxury, Soft Ivory & Translucent Glassmorphism
+   Edit the core brand variables below to configure the palette globally.
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette */
+  --color-ivory: #FFEDDD; /* Soft Ivory (provisional for #FFEDD) */
+  --color-beige: #EDCDBB; /* Warm Beige */
+  --color-peach: #E3B7A0; /* Dusty Peach */
+  --color-bronze: #BF9270; /* Muted Bronze */
+  --color-brown: #352820; /* Deep Warm Brown for primary typography */
+  --color-white: #FFFFFF; /* Pure White for translucent glass surfaces */
+
+  /* Extended Tonal Scale */
+  --color-ivory-soft: #FFF7F0;
+  --color-bronze-deep: #8C6447;
+  --color-espresso: var(--color-brown);
+  --color-taupe: #6E5647;
+
+  /* Semantic Surface & Ink Tokens */
+  --surface-canvas: var(--color-ivory);
+  --surface-elevated: var(--color-ivory-soft);
+  --surface-muted: var(--color-beige);
+  --surface-accent: var(--color-peach);
+  --ink-primary: var(--color-brown);
+  --ink-secondary: #6E5647;
+  --ink-accent: var(--color-bronze);
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-bg-scrolled: rgba(255, 255, 255, 0.74);
+  --glass-bg-ivory: rgba(255, 237, 221, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-border-warm: rgba(191, 146, 112, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --glass-blur: 16px;
+  --glass-blur-heavy: 24px;
+
+  /* Ambient Surface Canvas (soft, low-contrast luxury warmth) */
+  --gradient-canvas: linear-gradient(
+    165deg,
+    var(--color-ivory-soft) 0%,
+    var(--color-ivory) 55%,
+    #F6E0D0 100%
+  );
+
+  /* Light Luxury Shadows */
+  --shadow-glass:
+    0 12px 32px -10px rgba(53, 40, 32, 0.08),
+    0 2px 8px -2px rgba(191, 146, 112, 0.1),
+    inset 0 1px 0 var(--glass-highlight);
+  --shadow-soft:
+    0 8px 24px -8px rgba(53, 40, 32, 0.07),
+    0 2px 6px -2px rgba(191, 146, 112, 0.08);
+  --shadow-nav:
+    0 10px 30px -10px rgba(53, 40, 32, 0.1),
+    0 2px 8px -2px rgba(191, 146, 112, 0.1);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  /* Spacing & Radii */
+  --space-section-sm: clamp(3rem, 5vw, 4.5rem);
+  --space-section-md: clamp(4rem, 7vw, 6.5rem);
+  --space-section-lg: clamp(5rem, 9vw, 8.5rem);
+  --container-max: 82rem;
+  --nav-height: 4.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1.25rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 9999px;
+
+  /* Motion Easings & Durations */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --duration-fast: 200ms;
+  --duration-base: 360ms;
+  --duration-slow: 650ms;
+
+  /* Breakpoint Reference */
+  --bp-xs: 480px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
