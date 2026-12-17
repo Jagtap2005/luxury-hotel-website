@@ -1,7 +1,14 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { useReducedMotion } from 'framer-motion'
 import { Component, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
-import * as THREE from 'three'
+import {
+  CanvasTexture,
+  Color,
+  type BufferAttribute,
+  type BufferGeometry,
+  type Points,
+  type PointsMaterial,
+} from 'three'
 
 export interface AmbientShimmerProps {
   className?: string
@@ -69,7 +76,7 @@ function createSeededRandom(seed: number): () => number {
   }
 }
 
-function createGlowTexture(): THREE.CanvasTexture | null {
+function createGlowTexture(): CanvasTexture | null {
   if (typeof document === 'undefined') {
     return null
   }
@@ -93,7 +100,7 @@ function createGlowTexture(): THREE.CanvasTexture | null {
   ctx.fillStyle = gradient
   ctx.fillRect(0, 0, size, size)
 
-  const texture = new THREE.CanvasTexture(canvas)
+  const texture = new CanvasTexture(canvas)
   texture.needsUpdate = true
   return texture
 }
@@ -103,7 +110,7 @@ interface ShimmerFieldProps {
 }
 
 function ShimmerField({ count }: ShimmerFieldProps) {
-  const pointsRef = useRef<THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial> | null>(null)
+  const pointsRef = useRef<Points<BufferGeometry, PointsMaterial> | null>(null)
 
   const { basePositions, colors, phases, speeds } = useMemo(() => {
     const rand = createSeededRandom(202604)
@@ -112,9 +119,9 @@ function ShimmerField({ count }: ShimmerFieldProps) {
     const phasesArray = new Float32Array(count)
     const speedsArray = new Float32Array(count)
 
-    const ivory = new THREE.Color('#FFEDDD')
-    const bronze = new THREE.Color('#BF9270')
-    const peach = new THREE.Color('#E3B7A0')
+    const ivory = new Color('#FFEDDD')
+    const bronze = new Color('#BF9270')
+    const peach = new Color('#E3B7A0')
 
     for (let i = 0; i < count; i += 1) {
       const i3 = i * 3
@@ -153,7 +160,7 @@ function ShimmerField({ count }: ShimmerFieldProps) {
     const points = pointsRef.current
     if (!points) return
 
-    const posAttr = points.geometry.getAttribute('position') as THREE.BufferAttribute | undefined
+    const posAttr = points.geometry.getAttribute('position') as BufferAttribute | undefined
     if (!posAttr) return
 
     const t = clock.getElapsedTime()
@@ -197,14 +204,57 @@ function ShimmerField({ count }: ShimmerFieldProps) {
  */
 export function AmbientShimmer({ className, particleCount = 34 }: AmbientShimmerProps) {
   const prefersReducedMotion = useReducedMotion()
-  const [webglReady] = useState<boolean>(() => detectWebGLSupport())
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const [isInView, setIsInView] = useState(true)
+  const [isTabVisible, setIsTabVisible] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState !== 'hidden' : true,
+  )
+
+  const webglReady = useMemo(() => {
+    if (prefersReducedMotion) {
+      return false
+    }
+    return detectWebGLSupport()
+  }, [prefersReducedMotion])
+
+  useEffect(() => {
+    if (prefersReducedMotion || !webglReady) {
+      return
+    }
+
+    const handleVisibilityChange = () => {
+      setIsTabVisible(document.visibilityState !== 'hidden')
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+
+    const container = containerRef.current
+    let observer: IntersectionObserver | null = null
+    if (container && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setIsInView(entry?.isIntersecting ?? true)
+        },
+        { threshold: 0.01 },
+      )
+      observer.observe(container)
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      observer?.disconnect()
+    }
+  }, [prefersReducedMotion, webglReady])
 
   if (prefersReducedMotion || !webglReady) {
     return null
   }
 
+  const isActive = isInView && isTabVisible
+
   return (
     <div
+      ref={containerRef}
       aria-hidden="true"
       className={
         className
@@ -214,6 +264,7 @@ export function AmbientShimmer({ className, particleCount = 34 }: AmbientShimmer
     >
       <WebGLErrorBoundary>
         <Canvas
+          frameloop={isActive ? 'always' : 'never'}
           dpr={[1, 1.5]}
           camera={{ position: [0, 0, 5.5], fov: 45, near: 0.1, far: 20 }}
           gl={{

@@ -17,8 +17,8 @@ export function PageWrapper({ children, className, paddedTop = true }: PageWrapp
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={
         prefersReducedMotion
           ? { duration: 0 }
@@ -26,7 +26,7 @@ export function PageWrapper({ children, className, paddedTop = true }: PageWrapp
       }
       className={cn(
         'w-full',
-        paddedTop && 'pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24',
+        paddedTop && 'pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-16',
         className,
       )}
     >

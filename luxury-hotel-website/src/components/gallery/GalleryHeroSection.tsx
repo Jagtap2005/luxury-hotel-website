@@ -56,9 +56,9 @@ export function GalleryHeroSection({
     <section
       aria-labelledby="gallery-hero-heading"
       className={cn(
-        'relative isolate flex min-h-[70dvh] w-full items-center overflow-hidden lg:min-h-[78dvh]',
+        'relative isolate flex min-h-dvh w-full items-center overflow-hidden',
         'bg-[linear-gradient(145deg,#FFF7F0_0%,#FFEDDD_42%,#EDCDBB_78%,#D6AE92_100%)]',
-        'pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24',
+        'pt-24 pb-12 sm:pt-28 sm:pb-16',
         className,
       )}
     >
@@ -79,6 +79,8 @@ export function GalleryHeroSection({
           <img
             src={HERO_IMAGE_SRC}
             alt=""
+            width={1344}
+            height={756}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -113,7 +115,7 @@ export function GalleryHeroSection({
       <Container className="relative z-10">
         <div className="max-w-2xl lg:max-w-3xl">
           {/* Eyebrow Pill */}
-          <div data-gallery-hero-reveal="" className="mb-6 inline-flex">
+          <div data-gallery-hero-reveal="" className="mb-4 inline-flex sm:mb-5">
             <motion.span
               whileHover={prefersReducedMotion ? undefined : { y: -1 }}
               transition={{ duration: 0.25, ease: LUXURY_EASE }}
@@ -131,7 +133,7 @@ export function GalleryHeroSection({
           <h1
             id="gallery-hero-heading"
             data-gallery-hero-reveal=""
-            className="font-display text-[clamp(2.65rem,5.8vw,5rem)] leading-[1.04] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
+            className="font-display text-[clamp(2.15rem,5.2vw,4.65rem)] leading-[1.04] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
           >
             A Glimpse of Something Extraordinary
           </h1>
@@ -139,7 +141,7 @@ export function GalleryHeroSection({
           {/* Supporting Editorial Copy */}
           <p
             data-gallery-hero-reveal=""
-            className="mt-6 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:text-lg sm:leading-[1.72]"
+            className="mt-4 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:mt-5 sm:text-lg sm:leading-[1.68]"
           >
             {description}
           </p>
@@ -147,7 +149,7 @@ export function GalleryHeroSection({
           {/* Subtle Scroll-to-Collection CTA */}
           <div
             data-gallery-hero-reveal=""
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7"
           >
             <motion.div
               whileHover={prefersReducedMotion ? undefined : { y: -2 }}

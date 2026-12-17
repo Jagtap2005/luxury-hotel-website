@@ -1,7 +1,8 @@
 import { useGSAP } from '@gsap/react'
+import { useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BookingWidget } from '@/components/booking/BookingWidget'
 import { FacilitiesPreviewSection } from '@/components/home/FacilitiesPreviewSection'
 import { FeaturedRoomsSection } from '@/components/home/FeaturedRoomsSection'
@@ -18,14 +19,99 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 const AmbientShimmer = lazy(() => import('@/components/3d/AmbientShimmer'))
 
+function detectWebGL(): boolean {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return false
+  }
+
+  try {
+    const canvas = document.createElement('canvas')
+    const gl =
+      canvas.getContext('webgl2', { powerPreference: 'low-power' }) ||
+      canvas.getContext('webgl', { powerPreference: 'low-power' })
+
+    if (!gl) {
+      return false
+    }
+
+    const loseContextExt = (gl as WebGLRenderingContext).getExtension('WEBGL_lose_context')
+    loseContextExt?.loseContext()
+    return true
+  } catch {
+    return false
+  }
+}
+
 /**
  * Flagship homepage composing the full editorial sanctuary journey with
  * Lenis smooth scroll, GSAP ScrollTrigger orchestration, and lazy 3D ambient shimmer.
  */
 export function HomePage() {
   const containerRef = useRef<HTMLDivElement | null>(null)
+  const prefersReducedMotion = useReducedMotion()
+  const [shimmerReady, setShimmerReady] = useState(false)
 
   useSmoothScroll()
+
+  useEffect(() => {
+    if (prefersReducedMotion || typeof window === 'undefined') {
+      return undefined
+    }
+
+    if (!detectWebGL()) {
+      return undefined
+    }
+
+    let cancelled = false
+    let timeoutId: number | null = null
+    let idleId: number | null = null
+    let rafId = 0
+
+    const scheduleMount = () => {
+      if (cancelled) return
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+        cancelIdleCallback?: (id: number) => void
+      }
+
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(
+          () => {
+            if (!cancelled) {
+              setShimmerReady(true)
+            }
+          },
+          { timeout: 1200 },
+        )
+      } else {
+        timeoutId = window.setTimeout(() => {
+          if (!cancelled) {
+            setShimmerReady(true)
+          }
+        }, 200)
+      }
+    }
+
+    rafId = window.requestAnimationFrame(() => {
+      rafId = window.requestAnimationFrame(scheduleMount)
+    })
+
+    return () => {
+      cancelled = true
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId)
+      }
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void }
+      if (idleId !== null && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId)
+      }
+    }
+  }, [prefersReducedMotion])
+
+  const shouldMountShimmer = shimmerReady && !prefersReducedMotion
 
   useGSAP(
     () => {
@@ -148,7 +234,7 @@ export function HomePage() {
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         const animatedTargets = gsap.utils.toArray<HTMLElement>(
-          '[data-hero-reveal], [data-reveal-section], [data-reveal-item]',
+          '[data-hero-reveal], [data-hero-parallax], [data-parallax-media], [data-reveal-section], [data-reveal-item]',
           container,
         )
         if (animatedTargets.length > 0) {
@@ -168,13 +254,15 @@ export function HomePage() {
       <div ref={containerRef} className="w-full overflow-x-clip">
         <HeroSection
           ambientLayer={
-            <Suspense fallback={null}>
-              <AmbientShimmer />
-            </Suspense>
+            shouldMountShimmer ? (
+              <Suspense fallback={null}>
+                <AmbientShimmer />
+              </Suspense>
+            ) : null
           }
         />
 
-        <BookingWidget className="-mt-14 sm:-mt-20 relative z-20 px-4" />
+        <BookingWidget className="-mt-12 sm:-mt-16 relative z-20" />
 
         <HotelIntroSection />
         <FeaturedRoomsSection />

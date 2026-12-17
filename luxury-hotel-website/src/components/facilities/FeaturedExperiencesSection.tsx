@@ -36,19 +36,21 @@ function ExperienceMediaFrame({
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-white/75 bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60 shadow-[var(--shadow-glass)]">
-      <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[11/10]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[16/11] lg:max-h-[420px]">
         {/* Inner parallax wrapper kept separate from motion.img hover scale to avoid transform conflicts */}
         <div data-parallax-media className="h-full w-full">
           {!imageError ? (
             <motion.img
               src={item.image}
               alt={item.imageAlt}
+              width={1152}
+              height={864}
               loading="lazy"
               decoding="async"
               onError={() => setImageError(true)}
               whileHover={prefersReducedMotion ? undefined : { scale: 1.035 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.7, ease: LUXURY_EASE }}
-              className="h-full w-full object-cover object-center will-change-transform"
+              className="h-full w-full object-cover object-center will-change-transform motion-reduce:transition-none"
             />
           ) : (
             <div
@@ -100,7 +102,7 @@ function FeaturedExperienceBand({
       data-reveal-section
       aria-labelledby={headingId}
       className={cn(
-        'relative scroll-mt-24 overflow-hidden py-16 sm:py-20 lg:py-28',
+        'relative scroll-mt-24 overflow-hidden py-14 sm:py-20 lg:py-20',
         isImageRight &&
           'border-y border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/65',
       )}
@@ -139,13 +141,12 @@ function FeaturedExperienceBand({
               rounded="xl"
               className="border-white/80 bg-white/76"
             >
-              <div id={headingId}>
-                <SectionHeading
-                  as="h2"
-                  eyebrow={item.eyebrow}
-                  title={item.title}
-                />
-              </div>
+              <SectionHeading
+                as="h2"
+                headingId={headingId}
+                eyebrow={item.eyebrow}
+                title={item.title}
+              />
 
               <p className="mt-5 font-sans text-sm leading-relaxed text-[var(--ink-secondary,#6E5647)] sm:text-base">
                 {item.description}

@@ -43,7 +43,7 @@ export function WeddingsCtaSection({
       aria-labelledby="weddings-cta-heading"
       data-reveal-section=""
       className={cn(
-        'relative isolate overflow-hidden py-20 sm:py-28 lg:py-36',
+        'relative isolate overflow-hidden py-16 sm:py-22 lg:py-24',
         'bg-[linear-gradient(155deg,#FFEDDD_0%,#EDCDBB_45%,#6E5647_82%,#352820_100%)]',
         className,
       )}
@@ -52,6 +52,8 @@ export function WeddingsCtaSection({
         <img
           src="/images/cta-twilight.jpg"
           alt="Twilight reflections across the quiet sanctuary terrace prepared for an evening celebration"
+          width={1344}
+          height={756}
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}
@@ -79,21 +81,21 @@ export function WeddingsCtaSection({
           data-reveal-item=""
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-flex items-center justify-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-bronze-deep,#8C6447)]">
+          <span className="inline-flex items-center justify-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-bronze-deep,#8C6447)] sm:tracking-[0.22em]">
             <span
-              className="h-px w-6 bg-[var(--color-bronze,#BF9270)]/55"
+              className="h-px w-4 shrink-0 bg-[var(--color-bronze,#BF9270)]/55 sm:w-6"
               aria-hidden="true"
             />
             <span>Begin the Conversation</span>
             <span
-              className="h-px w-6 bg-[var(--color-bronze,#BF9270)]/55"
+              className="h-px w-4 shrink-0 bg-[var(--color-bronze,#BF9270)]/55 sm:w-6"
               aria-hidden="true"
             />
           </span>
 
           <h2
             id="weddings-cta-heading"
-            className="mt-4 font-display text-3xl font-normal leading-[1.1] tracking-[-0.015em] text-[var(--color-brown,#352820)] sm:text-4xl lg:text-[2.85rem]"
+            className="mt-4 font-display text-3xl font-medium leading-[1.1] tracking-[-0.015em] text-[var(--color-brown,#352820)] sm:text-4xl lg:text-[2.85rem]"
           >
             Gather Everyone Who Matters Most
           </h2>

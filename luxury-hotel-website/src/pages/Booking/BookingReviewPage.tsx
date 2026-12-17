@@ -49,6 +49,10 @@ export function BookingReviewPage() {
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   const imageError = failedImageSrc === selectedRoom.image
+  const isPortraitImage = selectedRoom.image.includes('intro-sanctuary')
+  const isWideImage = selectedRoom.image.includes('hero-resort')
+  const imageWidth = isPortraitImage ? 864 : isWideImage ? 1344 : 1152
+  const imageHeight = isPortraitImage ? 1152 : isWideImage ? 756 : 864
   const isReadyForReview = dateValidation.isValid && hasValidGuestDetails
   const totalGuests = draft.adults + draft.children
   const totalRoomCapacity = selectedRoom.maxGuests * draft.rooms
@@ -260,6 +264,9 @@ export function BookingReviewPage() {
                 <img
                   src={selectedRoom.image}
                   alt={selectedRoom.imageAlt}
+                  width={imageWidth}
+                  height={imageHeight}
+                  decoding="async"
                   onError={() => setFailedImageSrc(selectedRoom.image)}
                   className="h-full w-full object-cover object-center"
                 />
@@ -370,9 +377,9 @@ export function BookingReviewPage() {
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-white/60 bg-white/45 p-3.5 text-center sm:text-left">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-secondary,#6E5647)]">
+          <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="rounded-2xl border border-white/60 bg-white/45 p-2.5 text-center sm:p-3.5 sm:text-left">
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--ink-secondary,#6E5647)] sm:text-[11px] sm:tracking-[0.14em]">
                 Adults
               </p>
               <p className="mt-1 font-display text-xl font-medium tabular-nums text-[var(--color-brown,#352820)]">
@@ -380,8 +387,8 @@ export function BookingReviewPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/60 bg-white/45 p-3.5 text-center sm:text-left">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-secondary,#6E5647)]">
+            <div className="rounded-2xl border border-white/60 bg-white/45 p-2.5 text-center sm:p-3.5 sm:text-left">
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--ink-secondary,#6E5647)] sm:text-[11px] sm:tracking-[0.14em]">
                 Children
               </p>
               <p className="mt-1 font-display text-xl font-medium tabular-nums text-[var(--color-brown,#352820)]">
@@ -389,8 +396,8 @@ export function BookingReviewPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/60 bg-white/45 p-3.5 text-center sm:text-left">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--ink-secondary,#6E5647)]">
+            <div className="rounded-2xl border border-white/60 bg-white/45 p-2.5 text-center sm:p-3.5 sm:text-left">
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--ink-secondary,#6E5647)] sm:text-[11px] sm:tracking-[0.14em]">
                 Rooms
               </p>
               <p className="mt-1 font-display text-xl font-medium tabular-nums text-[var(--color-brown,#352820)]">

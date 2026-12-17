@@ -62,9 +62,9 @@ export function HeroSection({
     <section
       aria-label="Sanctuary introduction"
       className={cn(
-        'relative isolate flex min-h-[92dvh] w-full items-center overflow-hidden lg:min-h-dvh',
-        'bg-[linear-gradient(145deg,#FFF7F0_0%,#FFEDDD_42%,#EDCDBB_78%,#D6AE92_100%)]',
-        'pt-28 pb-28 sm:pt-32 sm:pb-32 lg:pt-36 lg:pb-36',
+        'relative isolate flex min-h-[78dvh] w-full items-center overflow-hidden lg:min-h-[calc(100dvh-5.5rem)]',
+        'bg-[linear-gradient(145deg,var(--color-ivory-soft,#FFF7F0)_0%,var(--color-ivory,#FFEDDD)_42%,var(--color-beige,#EDCDBB)_78%,var(--color-bronze-light,#D6AE92)_100%)]',
+        'pt-24 pb-20 sm:pt-28 sm:pb-24 lg:pt-28 lg:pb-24',
         className,
       )}
     >
@@ -90,6 +90,8 @@ export function HeroSection({
             <img
               src="/images/hero-resort.jpg"
               alt=""
+              width={1344}
+              height={756}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -135,7 +137,7 @@ export function HeroSection({
       <Container className="relative z-10">
         <div className="max-w-2xl lg:max-w-3xl">
           {/* Eyebrow Pill */}
-          <div data-hero-reveal="" className="mb-6 inline-flex">
+          <div data-hero-reveal="" className="mb-4 inline-flex sm:mb-5">
             <motion.span
               whileHover={prefersReducedMotion ? undefined : { y: -1 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -153,7 +155,7 @@ export function HeroSection({
           {/* Primary Display Headline */}
           <h1
             data-hero-reveal=""
-            className="font-display text-[clamp(2.75rem,6vw,5.15rem)] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
+            className="font-display text-[clamp(2.15rem,5.2vw,4.65rem)] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
           >
             {headline ?? (
               <>
@@ -168,7 +170,7 @@ export function HeroSection({
           {/* Supporting Description */}
           <p
             data-hero-reveal=""
-            className="mt-6 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:text-lg sm:leading-[1.72]"
+            className="mt-4 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:mt-5 sm:text-lg sm:leading-[1.68]"
           >
             {description}
           </p>
@@ -176,7 +178,7 @@ export function HeroSection({
           {/* Balanced Dual CTAs */}
           <div
             data-hero-reveal=""
-            className="mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4"
+            className="mt-6 flex flex-wrap items-center gap-3.5 sm:mt-7 sm:gap-4"
           >
             <motion.div
               whileHover={prefersReducedMotion ? undefined : { y: -2 }}
@@ -214,7 +216,7 @@ export function HeroSection({
           {/* Subtle scroll-exploration cue kept clear of the lower BookingWidget overlap */}
           <div
             data-hero-reveal=""
-            className="mt-10 hidden items-center gap-3 text-xs tracking-[0.2em] text-[var(--ink-secondary,#6E5647)] uppercase sm:flex"
+            className="mt-6 hidden items-center gap-3 text-xs tracking-[0.2em] text-[var(--ink-secondary,#6E5647)] uppercase sm:mt-7 sm:flex"
           >
             <motion.span
               aria-hidden="true"

@@ -85,14 +85,14 @@ function StepperControl({
         role="group"
         aria-labelledby={labelId}
         aria-describedby={hintId}
-        className="flex h-11 w-full items-center justify-between rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 px-2.5 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65"
+        className="flex h-12 w-full items-center justify-between rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 px-2.5 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65 sm:h-11"
       >
         <button
           type="button"
           onClick={handleDecrement}
           disabled={value <= min}
           aria-label={`Decrease ${label.toLowerCase()}`}
-          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/80 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/80 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
         >
           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -109,7 +109,7 @@ function StepperControl({
           onClick={handleIncrement}
           disabled={value >= max}
           aria-label={`Increase ${label.toLowerCase()}`}
-          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/80 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/80 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -198,7 +198,7 @@ export function DateGuestSelector({
           </p>
           <h2
             id={`${baseId}-heading`}
-            className="mt-1 font-[var(--font-display)] text-2xl font-medium leading-tight text-[var(--color-brown,#352820)] sm:text-[1.75rem]"
+            className="mt-1 font-display text-2xl font-medium leading-tight text-[var(--color-brown,#352820)] sm:text-[1.75rem]"
           >
             Select Your Dates &amp; Party
           </h2>
@@ -242,7 +242,7 @@ export function DateGuestSelector({
             aria-invalid={dateValidation.checkInError ? 'true' : 'false'}
             aria-describedby={dateValidation.checkInError ? checkInErrorId : undefined}
             className={cn(
-              'h-11 w-full min-w-0 max-w-full rounded-xl border bg-white/75 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)]/45',
+              'h-11 w-full min-w-0 max-w-full appearance-none rounded-xl border bg-white/75 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)]/50',
               dateValidation.checkInError
                 ? 'border-[var(--color-bronze-deep,#8C6447)] bg-[var(--color-beige,#EDCDBB)]/30'
                 : 'border-[var(--color-bronze,#BF9270)]/35 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)]',
@@ -280,7 +280,7 @@ export function DateGuestSelector({
             aria-invalid={dateValidation.checkOutError ? 'true' : 'false'}
             aria-describedby={dateValidation.checkOutError ? checkOutErrorId : undefined}
             className={cn(
-              'h-11 w-full min-w-0 max-w-full rounded-xl border bg-white/75 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)]/45',
+              'h-11 w-full min-w-0 max-w-full appearance-none rounded-xl border bg-white/75 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)]/50',
               dateValidation.checkOutError
                 ? 'border-[var(--color-bronze-deep,#8C6447)] bg-[var(--color-beige,#EDCDBB)]/30'
                 : 'border-[var(--color-bronze,#BF9270)]/35 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)]',

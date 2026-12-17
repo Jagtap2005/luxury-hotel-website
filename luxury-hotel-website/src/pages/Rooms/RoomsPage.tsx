@@ -3,12 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Calendar, RotateCcw, SearchX, Users, X } from 'lucide-react'
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Container } from '@/components/layout/Container'
 import { PageWrapper } from '@/components/layout/PageWrapper'
 import { RoomCard } from '@/components/rooms/RoomCard'
-import { RoomDetailsModal } from '@/components/rooms/RoomDetailsModal'
 import { RoomFilterBar } from '@/components/rooms/RoomFilterBar'
 import { RoomsCtaSection } from '@/components/rooms/RoomsCtaSection'
 import { RoomsHeroSection } from '@/components/rooms/RoomsHeroSection'
@@ -26,6 +25,8 @@ import {
 } from '@/types/room'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const RoomDetailsModal = lazy(() => import('@/components/rooms/RoomDetailsModal'))
 
 const ROOMS = roomsData as readonly RoomItem[]
 
@@ -109,6 +110,7 @@ export function RoomsPage() {
 
   const [sortBy, setSortBy] = useState<RoomSortOption>('featured')
   const [manualSelectedRoom, setManualSelectedRoom] = useState<RoomItem | null>(null)
+  const [hasInteractedWithModal, setHasInteractedWithModal] = useState(false)
 
   const deepLinkedRoom = useMemo(() => {
     if (parseCategoryParam(categoryParam)) return null
@@ -116,8 +118,26 @@ export function RoomsPage() {
   }, [categoryParam])
 
   const activeRoom = manualSelectedRoom ?? deepLinkedRoom
+  const shouldMountModal = hasInteractedWithModal || activeRoom !== null
 
   useSmoothScroll()
+
+  // Keep ScrollTrigger positions accurate after filtering/sorting/search-context height changes
+  useEffect(() => {
+    let rafId = 0
+    const timeoutId = window.setTimeout(() => {
+      rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh()
+      })
+    }, 380)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
+    }
+  }, [selectedCategory, minGuests, sortBy, categoryParam, checkInParam, checkOutParam, adultsParam, childrenParam, roomsParam, guestsParam])
 
   // Scoped GSAP hero & scroll reveal orchestration
   useGSAP(
@@ -282,7 +302,13 @@ export function RoomsPage() {
     )
   }, [setSearchParams])
 
+  const handleOpenRoomDetails = useCallback((room: RoomItem) => {
+    setHasInteractedWithModal(true)
+    setManualSelectedRoom(room)
+  }, [])
+
   const handleCloseModal = useCallback(() => {
+    setHasInteractedWithModal(true)
     setManualSelectedRoom(null)
     if (deepLinkedRoom) {
       setSearchParams(
@@ -394,10 +420,13 @@ export function RoomsPage() {
         />
 
         <section
-          aria-label="Room and suite collection"
+          aria-labelledby="rooms-collection-heading"
           className="pt-8 pb-20 sm:pt-10 sm:pb-24 lg:pb-28"
         >
           <Container>
+            <h2 id="rooms-collection-heading" className="sr-only">
+              Available Rooms and Suites
+            </h2>
             {filteredRooms.length > 0 ? (
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                 <AnimatePresence mode="popLayout">
@@ -417,7 +446,7 @@ export function RoomsPage() {
                     >
                       <RoomCard
                         room={room}
-                        onViewDetails={setManualSelectedRoom}
+                        onViewDetails={handleOpenRoomDetails}
                         bookingQueryString={bookingQueryString || undefined}
                       />
                     </motion.div>
@@ -457,12 +486,16 @@ export function RoomsPage() {
           </Container>
         </section>
 
-        <RoomDetailsModal
-          room={activeRoom}
-          isOpen={activeRoom !== null}
-          onClose={handleCloseModal}
-          bookingQueryString={bookingQueryString || undefined}
-        />
+        {shouldMountModal ? (
+          <Suspense fallback={null}>
+            <RoomDetailsModal
+              room={activeRoom}
+              isOpen={activeRoom !== null}
+              onClose={handleCloseModal}
+              bookingQueryString={bookingQueryString || undefined}
+            />
+          </Suspense>
+        ) : null}
 
         <WhyChooseRoomsSection />
 

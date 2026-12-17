@@ -1,12 +1,11 @@
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GalleryCtaSection } from '@/components/gallery/GalleryCtaSection'
 import { GalleryFilterBar } from '@/components/gallery/GalleryFilterBar'
 import { GalleryHeroSection } from '@/components/gallery/GalleryHeroSection'
 import { GalleryIntroSection } from '@/components/gallery/GalleryIntroSection'
-import { GalleryLightbox } from '@/components/gallery/GalleryLightbox'
 import { GalleryMasonryGrid } from '@/components/gallery/GalleryMasonryGrid'
 import { PageWrapper } from '@/components/layout/PageWrapper'
 import galleryData from '@/data/galleryData.json'
@@ -14,6 +13,8 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import type { GalleryFilterOption, GalleryImageItem } from '@/types/gallery'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+
+const GalleryLightbox = lazy(() => import('@/components/gallery/GalleryLightbox'))
 
 const GALLERY_ITEMS = galleryData as readonly GalleryImageItem[]
 
@@ -26,6 +27,7 @@ export function GalleryPage() {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const [activeCategory, setActiveCategory] = useState<GalleryFilterOption>('All')
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [hasOpenedLightbox, setHasOpenedLightbox] = useState(false)
 
   useSmoothScroll()
 
@@ -41,13 +43,25 @@ export function GalleryPage() {
     setLightboxIndex(null)
   }, [])
 
-  // Keep ScrollTrigger positions accurate after category filtering changes grid height
+  const handleSelectImage = useCallback((index: number) => {
+    setHasOpenedLightbox(true)
+    setLightboxIndex(index)
+  }, [])
+
+  // Keep ScrollTrigger positions accurate after category filtering & 360ms grid transition settle
   useEffect(() => {
-    const rafId = window.requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
-    })
+    let rafId = 0
+    const timeoutId = window.setTimeout(() => {
+      rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh()
+      })
+    }, 380)
+
     return () => {
-      window.cancelAnimationFrame(rafId)
+      window.clearTimeout(timeoutId)
+      if (rafId) {
+        window.cancelAnimationFrame(rafId)
+      }
     }
   }, [activeCategory])
 
@@ -129,7 +143,7 @@ export function GalleryPage() {
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         const animatedTargets = gsap.utils.toArray<HTMLElement>(
-          '[data-gallery-hero-reveal], [data-reveal-section], [data-reveal-item]',
+          '[data-gallery-hero-reveal], [data-parallax-media], [data-reveal-section], [data-reveal-item]',
           container,
         )
         if (animatedTargets.length > 0) {
@@ -161,15 +175,19 @@ export function GalleryPage() {
 
         <GalleryMasonryGrid
           items={filteredItems}
-          onSelectImage={(index) => setLightboxIndex(index)}
+          onSelectImage={handleSelectImage}
         />
 
-        <GalleryLightbox
-          items={filteredItems}
-          currentIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onNavigate={(nextIndex) => setLightboxIndex(nextIndex)}
-        />
+        {hasOpenedLightbox || lightboxIndex !== null ? (
+          <Suspense fallback={null}>
+            <GalleryLightbox
+              items={filteredItems}
+              currentIndex={lightboxIndex}
+              onClose={() => setLightboxIndex(null)}
+              onNavigate={(nextIndex) => setLightboxIndex(nextIndex)}
+            />
+          </Suspense>
+        ) : null}
 
         <GalleryCtaSection />
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { format, isBefore, isValid, parseISO, startOfToday } from 'date-fns'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -166,6 +166,7 @@ export function EventEnquiryForm({
   const prefersReducedMotion = useReducedMotion()
   const [submittedRecord, setSubmittedRecord] = useState<SubmittedEnquiryRecord | null>(null)
   const [copiedReference, setCopiedReference] = useState(false)
+  const confirmationHeadingRef = useRef<HTMLHeadingElement | null>(null)
 
   const todayIso = useMemo(() => format(startOfToday(), 'yyyy-MM-dd'), [])
 
@@ -223,6 +224,14 @@ export function EventEnquiryForm({
       : null
 
   useEffect(() => {
+    if (!activeSubmission) return undefined
+    const rafId = window.requestAnimationFrame(() => {
+      confirmationHeadingRef.current?.focus({ preventScroll: true })
+    })
+    return () => window.cancelAnimationFrame(rafId)
+  }, [activeSubmission])
+
+  useEffect(() => {
     if (!copiedReference) return undefined
     const timer = window.setTimeout(() => {
       setCopiedReference(false)
@@ -255,7 +264,7 @@ export function EventEnquiryForm({
   const requirementsErrorId = `${baseId}-additional-requirements-error`
 
   const inputBaseClass =
-    'w-full min-w-0 rounded-xl border bg-white/75 text-sm text-[var(--color-brown,#352820)] placeholder:text-[var(--ink-secondary,#6E5647)]/55 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze,#BF9270)]/35'
+    'w-full min-w-0 rounded-xl border bg-white/75 text-sm text-[var(--color-brown,#352820)] placeholder:text-[var(--ink-secondary,#6E5647)]/55 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze-deep,#8C6447)]/50'
 
   const getFieldStateClass = (hasError: boolean) =>
     hasError
@@ -328,13 +337,13 @@ export function EventEnquiryForm({
       aria-labelledby={`${baseId}-heading`}
       data-reveal-section=""
       className={cn(
-        'relative scroll-mt-28 py-16 sm:py-20 lg:py-24',
+        'relative scroll-mt-28 py-14 sm:py-16 lg:py-20',
         className,
       )}
     >
       <Container size="default">
         <div className="mx-auto max-w-4xl">
-          <div data-reveal-item="" className="mb-10 sm:mb-12">
+          <div data-reveal-item="" className="mb-8 sm:mb-10">
             <SectionHeading
               as="h2"
               align="center"
@@ -345,6 +354,11 @@ export function EventEnquiryForm({
           </div>
 
           <div data-reveal-item="">
+            <p className="sr-only" role="status" aria-live="polite">
+              {activeSubmission
+                ? `Demo event enquiry summary prepared. Reference code ${activeSubmission.referenceCode}.`
+                : ''}
+            </p>
             <AnimatePresence mode="wait" initial={false}>
               {activeSubmission ? (
                 <motion.div
@@ -359,8 +373,6 @@ export function EventEnquiryForm({
                     elevated
                     padding="lg"
                     rounded="xl"
-                    role="status"
-                    aria-live="polite"
                     className="border-[var(--color-bronze,#BF9270)]/32"
                   >
                     <div className="flex flex-col items-center border-b border-[var(--color-bronze,#BF9270)]/20 pb-6 text-center">
@@ -373,8 +385,10 @@ export function EventEnquiryForm({
                       </p>
 
                       <h3
+                        ref={confirmationHeadingRef}
+                        tabIndex={-1}
                         id={`${baseId}-heading`}
-                        className="mt-2 font-display text-3xl font-normal text-[var(--color-brown,#352820)] sm:text-4xl"
+                        className="mt-2 font-display text-3xl font-normal text-[var(--color-brown,#352820)] focus:outline-none sm:text-4xl"
                       >
                         Thank You, {activeSubmission.fullName}
                       </h3>
@@ -383,7 +397,7 @@ export function EventEnquiryForm({
                         <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--ink-secondary,#6E5647)]">
                           Demo Reference
                         </span>
-                        <span className="font-mono text-sm font-semibold tracking-wider text-[var(--color-brown,#352820)]">
+                        <span className="font-sans text-sm font-semibold tracking-[0.1em] text-[var(--color-brown,#352820)]">
                           {activeSubmission.referenceCode}
                         </span>
                         <button
@@ -394,7 +408,7 @@ export function EventEnquiryForm({
                               ? 'Demo reference copied'
                               : 'Copy demo enquiry reference'
                           }
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-[var(--color-ivory-soft,#FFF7F0)] px-2.5 py-1 text-[11px] font-medium text-[var(--color-bronze-deep,#8C6447)] transition-colors hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)]"
+                          className="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-[var(--color-ivory-soft,#FFF7F0)] px-3.5 text-[11px] font-medium text-[var(--color-bronze-deep,#8C6447)] transition-colors hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] sm:min-h-9 sm:px-2.5"
                         >
                           {copiedReference ? (
                             <>
@@ -819,7 +833,7 @@ export function EventEnquiryForm({
                             }
                             className={cn(
                               inputBaseClass,
-                              'h-11 px-3.5',
+                              'h-11 max-w-full appearance-none px-3.5 [color-scheme:light]',
                               getFieldStateClass(Boolean(errors.preferredDate)),
                             )}
                             {...register('preferredDate')}

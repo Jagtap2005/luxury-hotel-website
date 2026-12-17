@@ -27,7 +27,7 @@ export function GalleryCtaSection({ className }: GalleryCtaSectionProps) {
       aria-labelledby="gallery-cta-heading"
       data-reveal-section=""
       className={cn(
-        'relative isolate overflow-hidden py-20 sm:py-28 lg:py-36',
+        'relative isolate overflow-hidden py-16 sm:py-22 lg:py-24',
         'bg-[linear-gradient(155deg,#FFF7F0_0%,#EDCDBB_46%,#8C6447_82%,#352820_100%)]',
         className,
       )}
@@ -36,6 +36,8 @@ export function GalleryCtaSection({ className }: GalleryCtaSectionProps) {
         <img
           src="/images/cta-twilight.jpg"
           alt="Warm twilight terrace overlooking calm reflecting water and lantern-lit resort architecture"
+          width={1344}
+          height={756}
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}

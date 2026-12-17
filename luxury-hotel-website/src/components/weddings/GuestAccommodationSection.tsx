@@ -56,16 +56,18 @@ function GuestSuiteCard({ suite, prefersReducedMotion }: GuestSuiteCardProps) {
           rounded="xl"
           className="group flex h-full flex-col overflow-hidden border-[var(--glass-border-warm,rgba(191,146,112,0.28))] hover:border-[var(--color-bronze,#BF9270)]/55"
         >
-          <div className="relative p-3 pb-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
+          <div className="relative p-3 pb-0 sm:p-3.5 sm:pb-0">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
               {!imageError ? (
                 <img
                   src={suite.image}
                   alt={suite.imageAlt}
+                  width={1152}
+                  height={864}
                   loading="lazy"
                   decoding="async"
                   onError={() => setImageError(true)}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                 />
               ) : (
                 <div
@@ -79,26 +81,28 @@ function GuestSuiteCard({ suite, prefersReducedMotion }: GuestSuiteCardProps) {
                 </div>
               )}
 
-              <div className="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+              <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
                 <span className="inline-flex items-center rounded-full border border-white/70 bg-white/80 px-3 py-1 font-sans text-[11px] font-medium tracking-[0.06em] text-[var(--color-brown,#352820)] backdrop-blur-md">
                   {suite.placeholderRateLabel}
                 </span>
-                {suite.isPlaceholder ? (
-                  <span className="inline-flex items-center rounded-full border border-white/60 bg-[var(--color-ivory-soft,#FFF7F0)]/82 px-2.5 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-bronze-deep,#8C6447)] backdrop-blur-md">
-                    Demo Preview
-                  </span>
-                ) : null}
               </div>
             </div>
           </div>
 
           <div className="flex flex-1 flex-col justify-between gap-5 p-6">
             <div className="flex flex-col gap-3">
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-bronze-deep,#8C6447)]">
-                {suite.category}
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-bronze-deep,#8C6447)]">
+                  {suite.category}
+                </span>
+                {suite.isPlaceholder ? (
+                  <span className="inline-flex items-center rounded-full border border-[var(--color-bronze,#BF9270)]/25 bg-[var(--color-ivory-soft,#FFF7F0)]/90 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-bronze-deep,#8C6447)]">
+                    Demo Preview
+                  </span>
+                ) : null}
+              </div>
 
-              <h3 className="font-display text-2xl font-normal leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
+              <h3 className="font-display text-2xl font-medium leading-snug tracking-[-0.01em] text-[var(--color-brown,#352820)] sm:text-[1.7rem]">
                 {suite.title}
               </h3>
 
@@ -157,15 +161,16 @@ export function GuestAccommodationSection({
       data-reveal-section
       aria-labelledby="guest-accommodation-heading"
       className={cn(
-        'relative overflow-hidden border-y border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/65 py-20 sm:py-24 lg:py-28',
+        'relative overflow-hidden border-y border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/65 py-14 sm:py-20 lg:py-20',
         className,
       )}
     >
       <Container>
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
-          <div data-reveal-item id="guest-accommodation-heading" className="max-w-2xl">
+        <div className="mb-8 flex flex-col justify-between gap-6 md:mb-10 md:flex-row md:items-end">
+          <div data-reveal-item className="max-w-2xl">
             <SectionHeading
               as="h2"
+              headingId="guest-accommodation-heading"
               eyebrow="Guest Stays · Demo Collection"
               title="Sanctuaries for Family & Wedding Guests"
               subtitle="Bridging multi-day celebrations with tranquil private suites and garden villas. Indicative demo categories and rates only — configure room blocks and group allocations with property details."

@@ -57,9 +57,9 @@ export function RoomsHeroSection({
     <section
       aria-labelledby="rooms-hero-heading"
       className={cn(
-        'relative isolate flex min-h-[68dvh] w-full items-center overflow-hidden lg:min-h-[74dvh]',
+        'relative isolate flex min-h-dvh w-full items-center overflow-hidden',
         'bg-[linear-gradient(145deg,#FFF7F0_0%,#FFEDDD_42%,#EDCDBB_78%,#D6AE92_100%)]',
-        'pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24',
+        'pt-24 pb-12 sm:pt-28 sm:pb-16',
         className,
       )}
     >
@@ -80,6 +80,8 @@ export function RoomsHeroSection({
           <img
             src={imageSrc}
             alt=""
+            width={imageSrc === PRIMARY_HERO_IMAGE ? 1344 : 1152}
+            height={imageSrc === PRIMARY_HERO_IMAGE ? 756 : 864}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -114,7 +116,7 @@ export function RoomsHeroSection({
       <Container className="relative z-10">
         <div className="max-w-2xl lg:max-w-3xl">
           {/* Eyebrow Pill */}
-          <div data-rooms-hero-reveal="" className="mb-6 inline-flex">
+          <div data-rooms-hero-reveal="" className="mb-4 inline-flex sm:mb-5">
             <motion.span
               whileHover={prefersReducedMotion ? undefined : { y: -1 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -133,7 +135,7 @@ export function RoomsHeroSection({
           <h1
             id="rooms-hero-heading"
             data-rooms-hero-reveal=""
-            className="font-display text-[clamp(2.65rem,5.6vw,4.85rem)] font-medium leading-[1.04] tracking-[-0.025em] text-[var(--color-brown,#352820)]"
+            className="font-display text-[clamp(2.15rem,5.2vw,4.65rem)] font-medium leading-[1.04] tracking-[-0.025em] text-[var(--color-brown,#352820)]"
           >
             Find Your Perfect Stay
           </h1>
@@ -141,7 +143,7 @@ export function RoomsHeroSection({
           {/* Supporting Description (editable placeholder copy) */}
           <p
             data-rooms-hero-reveal=""
-            className="mt-6 max-w-xl font-sans text-base font-normal leading-relaxed text-[var(--ink-secondary,#6E5647)] sm:text-lg sm:leading-[1.72]"
+            className="mt-4 max-w-xl font-sans text-base font-normal leading-relaxed text-[var(--ink-secondary,#6E5647)] sm:mt-5 sm:text-lg sm:leading-[1.68]"
           >
             {description}
           </p>
@@ -149,7 +151,7 @@ export function RoomsHeroSection({
           {/* Primary Smooth-Scroll CTA */}
           <div
             data-rooms-hero-reveal=""
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-6 flex flex-wrap items-center gap-4 sm:mt-7"
           >
             <motion.div
               whileHover={prefersReducedMotion ? undefined : { y: -2 }}

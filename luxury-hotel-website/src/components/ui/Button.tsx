@@ -24,7 +24,7 @@ export interface ButtonProps
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--color-brown,#352820)] text-[var(--color-ivory,#FFEDDD)] border border-transparent shadow-[0_8px_24px_-8px_rgba(53,40,32,0.28)] hover:bg-[#49372C] hover:shadow-[0_12px_28px_-8px_rgba(53,40,32,0.34)]',
+    'bg-[var(--color-brown,#352820)] text-[var(--color-ivory,#FFEDDD)] border border-transparent shadow-[0_8px_24px_-8px_rgba(53,40,32,0.28)] hover:bg-[var(--color-brown-hover,#49372C)] hover:shadow-[0_12px_28px_-8px_rgba(53,40,32,0.34)]',
   secondary:
     'bg-[var(--color-beige,#EDCDBB)] text-[var(--color-brown,#352820)] border border-[var(--color-bronze,#BF9270)]/25 hover:bg-[var(--color-peach,#E3B7A0)]',
   outline:
@@ -34,13 +34,13 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-xs tracking-[0.12em] gap-1.5',
+  sm: 'min-h-11 px-4 text-xs tracking-[0.12em] gap-1.5 lg:min-h-0 lg:h-9',
   md: 'h-11 px-6 text-xs sm:text-sm tracking-[0.12em] gap-2',
   lg: 'h-13 px-8 text-sm tracking-[0.14em] gap-2.5',
 }
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center rounded-full font-sans font-medium uppercase whitespace-nowrap select-none cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory,#FFEDDD)] disabled:pointer-events-none disabled:opacity-50'
+  'inline-flex items-center justify-center rounded-full font-sans font-medium uppercase text-center whitespace-normal sm:whitespace-nowrap select-none cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory,#FFEDDD)] disabled:pointer-events-none disabled:opacity-50'
 
 const BUTTON_ONLY_PROP_KEYS = new Set([
   'form',

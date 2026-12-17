@@ -25,11 +25,22 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const drawerRef = useRef<HTMLElement>(null)
   const wasOpenRef = useRef(false)
+  const closedByRouteRef = useRef(false)
   const prevPathnameRef = useRef(pathname)
 
   const closeDrawer = useCallback(() => {
     setIsOpen(false)
   }, [])
+
+  const closeForNavigation = useCallback(
+    (targetPath: string) => {
+      if (targetPath !== pathname) {
+        closedByRouteRef.current = true
+      }
+      setIsOpen(false)
+    },
+    [pathname],
+  )
 
   const toggleDrawer = useCallback(() => {
     setIsOpen((prev) => !prev)
@@ -39,6 +50,7 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
   useEffect(() => {
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname
+      closedByRouteRef.current = true
       setIsOpen(false)
     }
   }, [pathname])
@@ -48,7 +60,11 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
     if (!isOpen) {
       if (wasOpenRef.current) {
         wasOpenRef.current = false
-        triggerRef.current?.focus()
+        const closedByRoute = closedByRouteRef.current
+        closedByRouteRef.current = false
+        if (!closedByRoute) {
+          triggerRef.current?.focus()
+        }
       }
       return
     }
@@ -112,13 +128,13 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
     ? {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.01 },
       }
     : {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
       }
 
@@ -126,25 +142,28 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
     ? {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.01 },
       }
     : {
         initial: { opacity: 0, x: 28 },
         animate: { opacity: 1, x: 0 },
-        exit: { opacity: 0, x: 28 },
+        exit: { opacity: 0, x: 28, pointerEvents: 'none' as const },
         transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] as const },
       }
 
   const drawerContent = (
     <AnimatePresence>
       {isOpen ? (
-        <div className={cn('fixed inset-0 z-50 lg:hidden', className)}>
+        <div
+          data-lenis-prevent
+          className={cn('pointer-events-none fixed inset-0 z-50 lg:hidden', className)}
+        >
           {/* Frosted backdrop overlay */}
           <motion.div
             aria-hidden="true"
             onClick={closeDrawer}
-            className="fixed inset-0 bg-[rgba(53,40,32,0.28)] backdrop-blur-sm"
+            className="pointer-events-auto fixed inset-0 bg-[rgba(53,40,32,0.28)] backdrop-blur-sm"
             {...backdropMotion}
           />
 
@@ -155,7 +174,8 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed inset-y-3 right-3 z-50 flex w-[min(calc(100vw-1.5rem),22rem)] flex-col justify-between overflow-y-auto rounded-[1.75rem] border border-[var(--glass-border)] bg-[rgba(255,247,240,0.92)] p-6 shadow-[var(--shadow-glass)] backdrop-blur-2xl"
+            data-lenis-prevent
+            className="pointer-events-auto fixed inset-y-3 right-3 z-50 flex w-[min(calc(100vw-1.5rem),22rem)] flex-col justify-between overflow-y-auto rounded-[1.75rem] border border-[var(--glass-border)] bg-[rgba(255,247,240,0.92)] p-6 shadow-[var(--shadow-glass)] backdrop-blur-2xl"
             {...drawerMotion}
           >
             <div>
@@ -163,9 +183,9 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
               <div className="flex items-center justify-between gap-4 border-b border-[var(--glass-border-warm,var(--glass-border))] pb-5">
                 <Link
                   to="/"
-                  onClick={closeDrawer}
+                  onClick={() => closeForNavigation('/')}
                   aria-label={`${SITE_CONFIG.brandName} — Home`}
-                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2"
+                  className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2"
                 >
                   <BrandLogo brandName={SITE_CONFIG.brandName} compact />
                 </Link>
@@ -175,7 +195,7 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
                   type="button"
                   onClick={closeDrawer}
                   aria-label="Close navigation menu"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-warm,var(--glass-border))] bg-white/70 text-[var(--ink-primary,#352820)] transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2"
+                  className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border-warm,var(--glass-border))] bg-white/70 text-[var(--ink-primary,#352820)] transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -189,10 +209,10 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
                       <NavLink
                         to={item.path}
                         end={item.path === '/'}
-                        onClick={closeDrawer}
+                        onClick={() => closeForNavigation(item.path)}
                         className={({ isActive }) =>
                           cn(
-                            'group flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium tracking-[0.02em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2',
+                            'group flex min-h-11 items-center justify-between rounded-2xl px-4 py-3 text-base font-medium tracking-[0.02em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 motion-reduce:transition-none',
                             isActive
                               ? 'border border-[var(--glass-border-warm,var(--glass-border))] bg-[var(--color-ivory,#FFEDDD)]/85 text-[var(--ink-primary,#352820)]'
                               : 'text-[var(--ink-secondary,#6E5647)] hover:bg-white/65 hover:text-[var(--ink-primary,#352820)]',
@@ -228,13 +248,11 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
                 to="/rooms"
                 variant="primary"
                 size="md"
-                onClick={closeDrawer}
+                onClick={() => closeForNavigation('/rooms')}
+                rightIcon={<ArrowUpRight className="h-4 w-4" />}
                 className="w-full justify-center"
               >
-                <span className="inline-flex items-center gap-2">
-                  Book Now
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </span>
+                Book Now
               </Button>
             </div>
           </motion.aside>
@@ -254,7 +272,7 @@ export function MobileDrawer({ className, triggerClassName }: MobileDrawerProps)
         aria-controls={drawerId}
         aria-haspopup="dialog"
         className={cn(
-          'inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] bg-white/50 text-[var(--ink-primary,#352820)] transition-colors duration-200 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 lg:hidden',
+          'inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border)] bg-white/50 text-[var(--ink-primary,#352820)] transition-colors duration-200 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 motion-reduce:transition-none lg:hidden',
           triggerClassName,
         )}
       >

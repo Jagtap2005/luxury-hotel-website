@@ -33,7 +33,6 @@
 
   html {
     font-size: 16px;
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -50,8 +49,8 @@
     color: var(--ink-primary);
     background-color: var(--surface-canvas);
     background-image: var(--gradient-canvas);
-    background-attachment: fixed;
-    overflow-x: hidden;
+    background-attachment: scroll;
+    overflow-x: clip;
   }
 
   /* Responsive Editorial Typography Scale */
@@ -115,7 +114,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-bronze);
+    outline: 2px solid var(--color-bronze-deep);
     outline-offset: 3px;
   }
 
@@ -159,7 +158,7 @@
     line-height: 1.2;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--ink-accent);
+    color: var(--color-bronze-deep);
   }
 
   .glass-panel {

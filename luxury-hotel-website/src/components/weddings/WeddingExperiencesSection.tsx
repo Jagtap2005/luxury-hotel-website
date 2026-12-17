@@ -18,6 +18,14 @@ const EXPERIENCES: readonly CelebrationExperienceItem[] = WEDDINGS_DATA.experien
 
 const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
+function getExperienceImageDimensions(src: string): { width: number; height: number } {
+  if (src.includes('intro-sanctuary')) return { width: 864, height: 1152 }
+  if (src.includes('events-pavilion') || src.includes('cta-twilight')) {
+    return { width: 1344, height: 756 }
+  }
+  return { width: 1152, height: 864 }
+}
+
 interface ExperienceImageFrameProps {
   item: CelebrationExperienceItem
   indexLabel: string
@@ -32,6 +40,7 @@ function ExperienceImageFrame({
   aspectClassName,
 }: ExperienceImageFrameProps) {
   const [imageError, setImageError] = useState(false)
+  const dimensions = getExperienceImageDimensions(item.image)
 
   return (
     <div
@@ -44,6 +53,8 @@ function ExperienceImageFrame({
         <motion.img
           src={item.image}
           alt={item.imageAlt}
+          width={dimensions.width}
+          height={dimensions.height}
           loading="lazy"
           decoding="async"
           onError={() => setImageError(true)}
@@ -119,7 +130,7 @@ function FeaturedExperienceRow({
             <span>{item.category}</span>
           </span>
 
-          <h3 className="mt-3 font-display text-3xl font-normal leading-snug text-[var(--color-brown,#352820)] sm:text-[2.125rem]">
+          <h3 className="mt-3 font-display text-3xl font-medium leading-snug text-[var(--color-brown,#352820)] sm:text-[2.125rem]">
             {item.title}
           </h3>
 
@@ -180,7 +191,7 @@ function StaggeredExperienceCard({
                 {item.category}
               </span>
 
-              <h3 className="mt-2 font-display text-2xl font-normal leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
+              <h3 className="mt-2 font-display text-2xl font-medium leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
                 {item.title}
               </h3>
 
@@ -216,18 +227,18 @@ export function WeddingExperiencesSection({
       data-reveal-section
       aria-labelledby="wedding-experiences-heading"
       className={cn(
-        'relative overflow-hidden py-20 sm:py-24 lg:py-28',
+        'relative overflow-hidden py-14 sm:py-20 lg:py-20',
         className,
       )}
     >
       <Container>
         <div
           data-reveal-item
-          id="wedding-experiences-heading"
-          className="mb-12 max-w-2xl md:mb-16"
+          className="mb-8 max-w-2xl md:mb-12"
         >
           <SectionHeading
             as="h2"
+            headingId="wedding-experiences-heading"
             eyebrow="Celebration Formats · Placeholder"
             title="Every Chapter, Thoughtfully Paced"
             subtitle="Editable celebration format placeholders showcasing how multi-day weddings, engagement rituals, and family gatherings can unfold across the property."

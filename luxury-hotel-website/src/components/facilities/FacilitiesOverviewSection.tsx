@@ -56,10 +56,10 @@ export function FacilitiesOverviewSection({ className }: FacilitiesOverviewSecti
       id="facilities-overview"
       data-reveal-section=""
       aria-label="Facilities and guest experiences overview"
-      className={cn('relative scroll-mt-24 py-20 sm:py-28 lg:py-32', className)}
+      className={cn('relative scroll-mt-24 py-14 sm:py-20 lg:py-20', className)}
     >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
           {/* Left editorial narrative column */}
           <div className="flex flex-col items-start gap-7 lg:col-span-5">
             <div data-reveal-item="">
@@ -110,7 +110,7 @@ export function FacilitiesOverviewSection({ className }: FacilitiesOverviewSecti
               className="relative overflow-hidden rounded-[2rem] border border-[var(--glass-border-warm,rgba(191,146,112,0.28))] bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/65 shadow-[var(--shadow-soft)]"
             >
               <div
-                className="aspect-[4/4.5] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[5/5.3]"
+                className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[16/11] lg:max-h-[450px]"
                 style={{
                   background:
                     'linear-gradient(135deg, rgba(255, 237, 221, 0.92) 0%, rgba(237, 205, 187, 0.84) 55%, rgba(227, 183, 160, 0.78) 100%)',
@@ -120,11 +120,13 @@ export function FacilitiesOverviewSection({ className }: FacilitiesOverviewSecti
                   <img
                     src="/images/facility-spa.jpg"
                     alt="Serene spa sanctuary interior with warm natural stone textures, soft daylight, and tranquil lounge seating"
+                    width={1152}
+                    height={864}
                     loading="lazy"
                     decoding="async"
                     data-parallax-media=""
                     onError={() => setImageError(true)}
-                    className="h-full w-full scale-[1.05] object-cover object-center will-change-transform"
+                    className="relative -top-[7%] h-[114%] w-full object-cover object-center will-change-transform"
                   />
                 ) : (
                   <div

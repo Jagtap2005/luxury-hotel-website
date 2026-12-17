@@ -111,8 +111,8 @@ export function RoomFilterBar({
                       aria-pressed={isActive}
                       onClick={() => onCategoryChange(option.value)}
                       className={cn(
-                        'relative inline-flex cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-[0.06em] transition-colors duration-200 select-none sm:text-[13px]',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]',
+                        'relative inline-flex min-h-11 sm:min-h-10 cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-[0.06em] transition-colors duration-200 select-none sm:text-[13px]',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]',
                         isActive
                           ? 'border-transparent text-[var(--color-ivory,#FFEDDD)]'
                           : 'border-[var(--color-bronze,#BF9270)]/30 bg-white/60 text-[var(--color-brown,#352820)] hover:border-[var(--color-bronze,#BF9270)]/60 hover:bg-white/85',
@@ -161,7 +161,7 @@ export function RoomFilterBar({
                     id={guestsSelectId}
                     value={minGuests}
                     onChange={(event) => onMinGuestsChange(Number(event.target.value))}
-                    className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 py-2 pr-9 pl-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
+                    className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 py-2 pr-9 pl-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
                   >
                     {GUEST_CAPACITY_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>
@@ -198,7 +198,7 @@ export function RoomFilterBar({
                     id={sortSelectId}
                     value={sortBy}
                     onChange={(event) => onSortChange(event.target.value as RoomSortOption)}
-                    className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 py-2 pr-9 pl-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
+                    className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/35 bg-white/75 py-2 pr-9 pl-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/65 focus-visible:border-[var(--color-bronze-deep,#8C6447)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
                   >
                     {SORT_OPTIONS.map((option) => (
                       <option key={option.value} value={option.value}>

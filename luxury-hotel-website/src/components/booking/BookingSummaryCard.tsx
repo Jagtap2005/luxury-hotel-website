@@ -20,11 +20,15 @@ export function BookingSummaryCard({ className }: BookingSummaryCardProps) {
 
   const imageError = failedImageSrc === selectedRoom.image
   const { currencySymbol } = pricing
+  const isPortraitImage = selectedRoom.image.includes('intro-sanctuary')
+  const isWideImage = selectedRoom.image.includes('hero-resort')
+  const imageWidth = isPortraitImage ? 864 : isWideImage ? 1344 : 1152
+  const imageHeight = isPortraitImage ? 1152 : isWideImage ? 756 : 864
 
-  const formattedNightlyRate = `${currencySymbol}${pricing.pricePerNight.toLocaleString()} / night`
-  const formattedSubtotal = `${currencySymbol}${pricing.estimatedSubtotal.toLocaleString()}`
-  const formattedTaxes = `${currencySymbol}${pricing.estimatedDemoTaxes.toLocaleString()}`
-  const formattedTotal = `${currencySymbol}${pricing.estimatedDemoTotal.toLocaleString()}`
+  const formattedNightlyRate = `${currencySymbol}${pricing.pricePerNight.toLocaleString('en-US')} / night`
+  const formattedSubtotal = `${currencySymbol}${pricing.estimatedSubtotal.toLocaleString('en-US')}`
+  const formattedTaxes = `${currencySymbol}${pricing.estimatedDemoTaxes.toLocaleString('en-US')}`
+  const formattedTotal = `${currencySymbol}${pricing.estimatedDemoTotal.toLocaleString('en-US')}`
 
   const guestCapacityLabel = `Up to ${selectedRoom.maxGuests} ${
     selectedRoom.maxGuests === 1 ? 'Guest' : 'Guests'
@@ -68,6 +72,9 @@ export function BookingSummaryCard({ className }: BookingSummaryCardProps) {
             <img
               src={selectedRoom.image}
               alt={selectedRoom.imageAlt}
+              width={imageWidth}
+              height={imageHeight}
+              decoding="async"
               onError={() => setFailedImageSrc(selectedRoom.image)}
               className="h-full w-full object-cover object-center"
             />
@@ -212,7 +219,7 @@ export function BookingSummaryCard({ className }: BookingSummaryCardProps) {
             </span>
             <span className="block font-sans text-[11px] tabular-nums text-[var(--ink-secondary,#6E5647)]/85">
               {currencySymbol}
-              {pricing.pricePerNight.toLocaleString()} × {pricing.nights}{' '}
+              {pricing.pricePerNight.toLocaleString('en-US')} × {pricing.nights}{' '}
               {pricing.nights === 1 ? 'night' : 'nights'} × {pricing.rooms}{' '}
               {pricing.rooms === 1 ? 'room' : 'rooms'}
             </span>

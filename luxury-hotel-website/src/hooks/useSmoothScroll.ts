@@ -65,6 +65,7 @@ export function useSmoothScroll({ enabled = true, duration = 1.15 }: UseSmoothSc
         lenis.destroy()
         lenis = null
       }
+      gsap.ticker.lagSmoothing(500, 33)
     }
 
     const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {

@@ -172,7 +172,7 @@ export function WeddingsEventsPage() {
 
       mm.add('(prefers-reduced-motion: reduce)', () => {
         const animatedTargets = gsap.utils.toArray<HTMLElement>(
-          '[data-wedding-hero-reveal], [data-reveal-section], [data-reveal-item]',
+          '[data-wedding-hero-reveal], [data-parallax-media], [data-reveal-section], [data-reveal-item]',
           container,
         )
         if (animatedTargets.length > 0) {
@@ -190,7 +190,7 @@ export function WeddingsEventsPage() {
   const handlePlanWedding = useCallback(() => {
     setEnquiryPreset((prev) => ({
       eventType: 'Wedding Celebration',
-      venue: undefined,
+      venue: 'Flexible / Concierge Recommendation',
       version: prev.version + 1,
     }))
     scrollToSection('event-enquiry')

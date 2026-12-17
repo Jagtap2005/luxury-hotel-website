@@ -22,12 +22,20 @@ export interface GalleryPreviewItem {
 const GALLERY_ITEMS = galleryTestimonialsData.gallery as GalleryPreviewItem[]
 
 const BENTO_SLOT_CLASSES: readonly string[] = [
-  'md:col-span-1 md:row-span-2 lg:col-span-2 lg:row-span-2 min-h-[340px] md:min-h-[540px]',
-  'md:col-span-1 lg:col-span-4 min-h-[250px] lg:min-h-[260px]',
-  'md:col-span-1 lg:col-span-2 min-h-[250px] lg:min-h-[260px]',
-  'md:col-span-1 lg:col-span-2 min-h-[250px] lg:min-h-[260px]',
-  'md:col-span-1 lg:col-span-6 min-h-[260px] lg:min-h-[310px]',
+  'aspect-[4/3] sm:aspect-[16/10] md:col-span-1 md:row-span-2 md:aspect-auto md:h-full lg:col-span-4 lg:row-span-2 lg:aspect-auto lg:h-full',
+  'aspect-[4/3] sm:aspect-[16/10] md:col-span-1 md:min-h-[220px] lg:col-span-5 lg:aspect-auto lg:min-h-0 lg:h-full',
+  'aspect-[4/3] sm:aspect-[16/10] md:col-span-1 md:min-h-[220px] lg:col-span-3 lg:aspect-auto lg:min-h-0 lg:h-full',
+  'aspect-[4/3] sm:aspect-[16/10] md:col-span-1 md:min-h-[220px] lg:col-span-4 lg:aspect-auto lg:min-h-0 lg:h-full',
+  'aspect-[4/3] sm:aspect-[16/10] md:col-span-1 md:min-h-[220px] lg:col-span-4 lg:aspect-auto lg:min-h-0 lg:h-full',
 ]
+
+function getImageDimensions(src: string): { width: number; height: number } {
+  if (src.includes('intro-sanctuary')) return { width: 864, height: 1152 }
+  if (src.includes('hero-resort') || src.includes('events-pavilion')) {
+    return { width: 1344, height: 756 }
+  }
+  return { width: 1152, height: 864 }
+}
 
 const LUXURY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -43,6 +51,7 @@ function GalleryBentoCard({
   prefersReducedMotion,
 }: GalleryBentoCardProps) {
   const [isActive, setIsActive] = useState(false)
+  const dimensions = getImageDimensions(item.image)
 
   return (
     <div data-reveal-item className={cn('relative', slotClassName)}>
@@ -53,12 +62,15 @@ function GalleryBentoCard({
         onFocus={() => setIsActive(true)}
         onBlur={() => setIsActive(false)}
         aria-label={`${item.title} — ${item.category}. View full gallery.`}
-        className="group relative block h-full w-full overflow-hidden rounded-3xl border border-white/60 bg-[var(--color-beige,#EDCDBB)]/40 shadow-[0_14px_34px_-14px_rgba(53,40,32,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ivory,#FFEDDD)]"
+        className="group relative block h-full w-full overflow-hidden rounded-3xl border border-white/60 bg-[var(--color-beige,#EDCDBB)]/40 shadow-[0_14px_34px_-14px_rgba(53,40,32,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ivory,#FFEDDD)]"
       >
         <motion.img
           src={item.image}
           alt={item.imageAlt}
+          width={dimensions.width}
+          height={dimensions.height}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-center"
           initial={false}
           animate={{
@@ -118,15 +130,16 @@ export function GalleryPreviewSection() {
     <section
       aria-labelledby="gallery-preview-heading"
       data-reveal-section
-      className="py-16 sm:py-24 lg:py-28"
+      className="py-14 sm:py-20 lg:py-20"
     >
       <Container>
         <div
           data-reveal-item
           className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
         >
-          <div id="gallery-preview-heading" className="max-w-2xl">
+          <div className="max-w-2xl">
             <SectionHeading
+              headingId="gallery-preview-heading"
               eyebrow="Visual Journal"
               title="Moments Shaped in Light & Stone"
               subtitle="Curated placeholder frames offering a quiet preview across our sunlit residences, thermal sanctuaries, and twilight pavilions."
@@ -145,12 +158,12 @@ export function GalleryPreviewSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-6">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:mt-10 lg:auto-rows-[210px] lg:grid-cols-12 xl:auto-rows-[235px]">
           {GALLERY_ITEMS.map((item, index) => (
             <GalleryBentoCard
               key={item.id}
               item={item}
-              slotClassName={BENTO_SLOT_CLASSES[index] ?? 'lg:col-span-2 min-h-[260px]'}
+              slotClassName={BENTO_SLOT_CLASSES[index] ?? 'lg:col-span-4 min-h-[210px]'}
               prefersReducedMotion={prefersReducedMotion}
             />
           ))}

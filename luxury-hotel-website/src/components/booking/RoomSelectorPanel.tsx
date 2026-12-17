@@ -21,7 +21,11 @@ export function RoomSelectorPanel({ className }: RoomSelectorPanelProps) {
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null)
 
   const imageError = failedImageSrc === selectedRoom.image
-  const formattedRate = `${selectedRoom.currencySymbol}${selectedRoom.pricePerNight.toLocaleString()}`
+  const isPortraitImage = selectedRoom.image.includes('intro-sanctuary')
+  const isWideImage = selectedRoom.image.includes('hero-resort')
+  const imageWidth = isPortraitImage ? 864 : isWideImage ? 1344 : 1152
+  const imageHeight = isPortraitImage ? 1152 : isWideImage ? 756 : 864
+  const formattedRate = `${selectedRoom.currencySymbol}${selectedRoom.pricePerNight.toLocaleString('en-US')}`
   const guestCapacityLabel = `Up to ${selectedRoom.maxGuests} ${
     selectedRoom.maxGuests === 1 ? 'Guest' : 'Guests'
   }`
@@ -82,13 +86,13 @@ export function RoomSelectorPanel({ className }: RoomSelectorPanelProps) {
             value={selectedRoom.slug}
             onChange={(event) => setSelectedRoomSlug(event.target.value)}
             aria-describedby={previewId}
-            className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/40 bg-white/78 pl-3.5 pr-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/70 focus:border-[var(--color-bronze-deep,#8C6447)] focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze,#BF9270)]/35"
+            className="h-11 w-full cursor-pointer appearance-none rounded-xl border border-[var(--color-bronze,#BF9270)]/40 bg-white/78 pl-3.5 pr-10 font-sans text-sm font-medium text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze,#BF9270)]/70 focus:border-[var(--color-bronze-deep,#8C6447)] focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze-deep,#8C6447)]/50"
           >
             {allRooms.map((room) => (
               <option key={room.id} value={room.slug}>
                 {room.name} — {room.category} · Up to {room.maxGuests}{' '}
                 {room.maxGuests === 1 ? 'Guest' : 'Guests'} · {room.currencySymbol}
-                {room.pricePerNight.toLocaleString()}/night (Demo)
+                {room.pricePerNight.toLocaleString('en-US')}/night (Demo)
               </option>
             ))}
           </select>
@@ -111,6 +115,9 @@ export function RoomSelectorPanel({ className }: RoomSelectorPanelProps) {
               <img
                 src={selectedRoom.image}
                 alt={selectedRoom.imageAlt}
+                width={imageWidth}
+                height={imageHeight}
+                decoding="async"
                 onError={() => setFailedImageSrc(selectedRoom.image)}
                 className="h-full w-full object-cover object-center"
               />

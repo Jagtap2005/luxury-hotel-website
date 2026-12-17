@@ -47,7 +47,7 @@ export function GalleryIntroSection({ className }: GalleryIntroSectionProps) {
       id="gallery-introduction"
       data-reveal-section=""
       aria-label="Visual journal introduction"
-      className={cn('relative scroll-mt-24 py-16 sm:py-22 lg:py-24', className)}
+      className={cn('relative scroll-mt-24 py-12 sm:py-16 lg:py-20', className)}
     >
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">

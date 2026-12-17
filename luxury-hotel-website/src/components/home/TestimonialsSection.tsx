@@ -3,6 +3,7 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { Container } from '@/components/layout/Container'
 import { GlassPanel } from '@/components/ui/GlassPanel'
 import galleryTestimonialsData from '@/data/galleryTestimonials.json'
+import { cn } from '@/lib/cn'
 
 export interface TestimonialSample {
   id: string
@@ -24,18 +25,17 @@ export function TestimonialsSection() {
     <section
       aria-labelledby="testimonials-heading"
       data-reveal-section
-      className="py-16 sm:py-24 lg:py-28"
+      className="py-14 sm:py-20 lg:py-20"
     >
       <Container>
         <div data-reveal-item className="mx-auto max-w-3xl text-center">
-          <div id="testimonials-heading">
-            <SectionHeading
-              align="center"
-              eyebrow="Guest Reflections"
-              title="Quiet Impressions of Sanctuary"
-              subtitle="Demo notice: The guest reflections below are placeholder sample entries provided to demonstrate editorial layout and typography—not real guest reviews."
-            />
-          </div>
+          <SectionHeading
+            headingId="testimonials-heading"
+            align="center"
+            eyebrow="Guest Reflections"
+            title="Quiet Impressions of Sanctuary"
+            subtitle="Demo notice: The guest reflections below are placeholder sample entries provided to demonstrate editorial layout and typography—not real guest reviews."
+          />
 
           <div className="mt-5 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-bronze,#BF9270)]/35 bg-white/60 px-4 py-1.5 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-bronze-deep,#8C6447)] backdrop-blur-sm">
@@ -48,18 +48,24 @@ export function TestimonialsSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-12">
-          {TESTIMONIAL_SAMPLES.map((item) => (
-            <GlassPanel
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
+          {TESTIMONIAL_SAMPLES.map((item, index) => (
+            <div
               key={item.id}
-              as="article"
-              intensity="medium"
-              padding="lg"
-              rounded="xl"
-              elevated
               data-reveal-item
-              className="flex h-full flex-col justify-between gap-6 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+              className={cn(
+                'h-full',
+                index === 2 && 'md:col-span-2 lg:col-span-1',
+              )}
             >
+              <GlassPanel
+                as="article"
+                intensity="medium"
+                padding="md"
+                rounded="xl"
+                elevated
+                className="flex h-full flex-col justify-between gap-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none hover:-translate-y-1 motion-reduce:hover:translate-y-0"
+              >
               <div>
                 <div className="flex items-center justify-between gap-3">
                   <Quote
@@ -104,6 +110,7 @@ export function TestimonialsSection() {
                 </p>
               </footer>
             </GlassPanel>
+            </div>
           ))}
         </div>
       </Container>

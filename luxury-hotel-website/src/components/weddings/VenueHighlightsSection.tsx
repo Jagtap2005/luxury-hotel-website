@@ -35,12 +35,12 @@ export function VenueHighlightsSection({ className }: VenueHighlightsSectionProp
       data-reveal-section=""
       aria-label="Proposed venue architectural highlights"
       className={cn(
-        'relative border-y border-[var(--color-bronze,#BF9270)]/15 bg-gradient-to-b from-[var(--color-ivory,#FFEDDD)]/60 via-[var(--color-ivory-soft,#FFF7F0)]/75 to-[var(--color-ivory,#FFEDDD)]/55 py-16 sm:py-22 lg:py-24',
+        'relative border-y border-[var(--color-bronze,#BF9270)]/15 bg-gradient-to-b from-[var(--color-ivory,#FFEDDD)]/60 via-[var(--color-ivory-soft,#FFF7F0)]/75 to-[var(--color-ivory,#FFEDDD)]/55 py-14 sm:py-16 lg:py-20',
         className,
       )}
     >
       <Container>
-        <div data-reveal-item="" className="mb-10 sm:mb-12">
+        <div data-reveal-item="" className="mb-8 sm:mb-10">
           <SectionHeading
             as="h2"
             align="center"
@@ -52,13 +52,20 @@ export function VenueHighlightsSection({ className }: VenueHighlightsSectionProp
         </div>
 
         <div
-          className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7"
         >
-          {VENUE_HIGHLIGHTS.map((item) => {
+          {VENUE_HIGHLIGHTS.map((item, index) => {
             const IconComponent = HIGHLIGHT_ICONS[item.id] ?? Sparkles
 
             return (
-              <div key={item.id} data-reveal-item="" className="h-full">
+              <div
+                key={item.id}
+                data-reveal-item=""
+                className={cn(
+                  'h-full',
+                  index === 2 && 'md:col-span-2 lg:col-span-1',
+                )}
+              >
                 <motion.div
                   whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                   transition={{ duration: 0.35, ease: LUXURY_EASE }}
@@ -70,7 +77,7 @@ export function VenueHighlightsSection({ className }: VenueHighlightsSectionProp
                     elevated
                     padding="md"
                     rounded="xl"
-                    className="flex h-full flex-col justify-between gap-6 border-[var(--glass-border-warm,rgba(191,146,112,0.3))] bg-white/72 hover:border-[var(--color-bronze,#BF9270)]/55"
+                    className="flex h-full flex-col justify-between gap-6 border-[var(--glass-border-warm,rgba(191,146,112,0.3))] bg-white/78 hover:border-[var(--color-bronze,#BF9270)]/55"
                   >
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
@@ -90,7 +97,7 @@ export function VenueHighlightsSection({ className }: VenueHighlightsSectionProp
                         {item.label}
                       </p>
 
-                      <h3 className="font-display text-2xl font-normal leading-snug text-[var(--color-brown,#352820)]">
+                      <h3 className="font-display text-2xl font-medium leading-snug text-[var(--color-brown,#352820)]">
                         {item.title}
                       </h3>
 

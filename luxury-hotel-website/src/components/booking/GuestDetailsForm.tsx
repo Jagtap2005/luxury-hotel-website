@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { ArrowRight, Mail, MessageSquareText, Phone, ShieldAlert, User } from 'lucide-react'
 import { useForm, useWatch } from 'react-hook-form'
@@ -77,29 +77,73 @@ export function GuestDetailsForm({ onValidSubmit, className }: GuestDetailsFormP
     mode: 'onTouched',
   })
 
+  const lastSyncedGuestRef = useRef<GuestDetailsValues>({
+    fullName: draft.guest.fullName,
+    email: draft.guest.email,
+    phone: draft.guest.phone,
+    specialRequests: draft.guest.specialRequests ?? '',
+  })
+
+  const [watchedFullName, watchedEmail, watchedPhone, watchedSpecialRequests] = useWatch({
+    control,
+    name: ['fullName', 'email', 'phone', 'specialRequests'],
+  })
+
+  const specialRequestsValue = watchedSpecialRequests ?? ''
+
+  // Persist user-typed guest draft values into BookingContext/localStorage so navigation or refresh preserves edits.
+  useEffect(() => {
+    const nextGuest: GuestDetailsValues = {
+      fullName: watchedFullName ?? '',
+      email: watchedEmail ?? '',
+      phone: watchedPhone ?? '',
+      specialRequests: watchedSpecialRequests ?? '',
+    }
+
+    const prev = lastSyncedGuestRef.current
+    if (
+      prev.fullName === nextGuest.fullName &&
+      prev.email === nextGuest.email &&
+      prev.phone === nextGuest.phone &&
+      prev.specialRequests === nextGuest.specialRequests
+    ) {
+      return
+    }
+
+    lastSyncedGuestRef.current = nextGuest
+    updateGuestDetails(nextGuest)
+  }, [watchedFullName, watchedEmail, watchedPhone, watchedSpecialRequests, updateGuestDetails])
+
   // Keep local form synchronized if draft.guest is reset or updated externally (e.g. resetBookingFlow).
   useEffect(() => {
-    const current = getValues()
+    const last = lastSyncedGuestRef.current
     if (
-      draft.guest.fullName !== current.fullName ||
-      draft.guest.email !== current.email ||
-      draft.guest.phone !== current.phone ||
-      draft.guest.specialRequests !== (current.specialRequests ?? '')
+      draft.guest.fullName === last.fullName &&
+      draft.guest.email === last.email &&
+      draft.guest.phone === last.phone &&
+      (draft.guest.specialRequests ?? '') === last.specialRequests
     ) {
-      reset({
-        fullName: draft.guest.fullName,
-        email: draft.guest.email,
-        phone: draft.guest.phone,
-        specialRequests: draft.guest.specialRequests ?? '',
-      })
+      return
+    }
+
+    const current = getValues()
+    const normalizedExternal: GuestDetailsValues = {
+      fullName: draft.guest.fullName,
+      email: draft.guest.email,
+      phone: draft.guest.phone,
+      specialRequests: draft.guest.specialRequests ?? '',
+    }
+    lastSyncedGuestRef.current = normalizedExternal
+
+    if (
+      normalizedExternal.fullName !== current.fullName ||
+      normalizedExternal.email !== current.email ||
+      normalizedExternal.phone !== current.phone ||
+      normalizedExternal.specialRequests !== (current.specialRequests ?? '')
+    ) {
+      reset(normalizedExternal)
     }
   }, [draft.guest, getValues, reset])
-
-  const specialRequestsValue =
-    useWatch({
-      control,
-      name: 'specialRequests',
-    }) ?? ''
 
   const fullNameId = `${baseId}-full-name`
   const fullNameErrorId = `${baseId}-full-name-error`
@@ -120,6 +164,7 @@ export function GuestDetailsForm({ onValidSubmit, className }: GuestDetailsFormP
       specialRequests: (values.specialRequests ?? '').trim(),
     }
 
+    reset(normalizedGuest)
     updateGuestDetails(normalizedGuest)
 
     if (!dateValidation.isValid) {
@@ -138,7 +183,7 @@ export function GuestDetailsForm({ onValidSubmit, className }: GuestDetailsFormP
   }
 
   const inputBaseClass =
-    'w-full min-w-0 rounded-xl border bg-white/75 text-sm text-[var(--color-brown,#352820)] placeholder:text-[var(--ink-secondary,#6E5647)]/55 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze,#BF9270)]/35'
+    'w-full min-w-0 rounded-xl border bg-white/75 text-sm text-[var(--color-brown,#352820)] placeholder:text-[var(--ink-secondary,#6E5647)]/55 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze-deep,#8C6447)]/50'
 
   const getFieldStateClass = (hasError: boolean) =>
     hasError

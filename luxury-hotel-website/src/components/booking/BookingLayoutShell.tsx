@@ -64,7 +64,7 @@ export function BookingLayoutShell({
             subtitle={subtitle}
           />
 
-          <nav aria-label="Booking progress" className="mt-7 sm:mt-8">
+          <nav aria-label="Booking progress" className="mt-5 sm:mt-6">
             <GlassPanel
               intensity="medium"
               padding="none"
@@ -143,7 +143,7 @@ export function BookingLayoutShell({
                     ? { duration: 0 }
                     : { duration: 0.45, delay: 0.14, ease: LUXURY_EASE }
                 }
-                className="min-w-0 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28"
+                className="min-w-0 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-28 lg:max-h-[calc(100dvh-7.5rem)] lg:overflow-y-auto"
               >
                 {aside}
               </motion.aside>

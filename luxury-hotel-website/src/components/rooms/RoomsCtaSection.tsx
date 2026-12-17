@@ -21,7 +21,7 @@ export function RoomsCtaSection({ className }: RoomsCtaSectionProps) {
       aria-labelledby="rooms-cta-heading"
       data-reveal-section=""
       className={cn(
-        'relative isolate overflow-hidden bg-[linear-gradient(155deg,#FFF7F0_0%,#EDCDBB_55%,#BF9270_100%)] py-20 sm:py-28 lg:py-32',
+        'relative isolate overflow-hidden bg-[linear-gradient(155deg,#FFF7F0_0%,#EDCDBB_55%,#BF9270_100%)] py-16 sm:py-22 lg:py-24',
         className,
       )}
     >
@@ -29,6 +29,8 @@ export function RoomsCtaSection({ className }: RoomsCtaSectionProps) {
         <img
           src="/images/cta-twilight.jpg"
           alt="Warm twilight terrace overlooking calm water and soft architectural lighting"
+          width={1344}
+          height={756}
           loading="lazy"
           decoding="async"
           onError={() => setImageFailed(true)}

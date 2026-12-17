@@ -37,6 +37,13 @@ const IMAGE_VARIANTS: Variants = {
   },
 }
 
+function getVenueImageDimensions(src: string): { width: number; height: number } {
+  if (src.includes('hero-resort') || src.includes('events-pavilion')) {
+    return { width: 1344, height: 756 }
+  }
+  return { width: 1152, height: 864 }
+}
+
 /**
  * Responsive 3-column showcase presenting the proposed celebration venue categories
  * with explicit placeholder badges and direct enquiry pre-fill actions.
@@ -66,7 +73,7 @@ export function VenueShowcaseSection({
       data-reveal-section=""
       aria-label="Proposed wedding and celebration venues"
       className={cn(
-        'relative scroll-mt-24 overflow-hidden border-t border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/65 py-20 sm:py-24 lg:py-28',
+        'relative scroll-mt-24 overflow-hidden border-t border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/65 py-14 sm:py-20 lg:py-20',
         className,
       )}
     >
@@ -78,7 +85,7 @@ export function VenueShowcaseSection({
       <Container className="relative z-10">
         <div
           data-reveal-item=""
-          className="mb-12 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between"
+          className="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between"
         >
           <SectionHeading
             as="h2"
@@ -89,8 +96,8 @@ export function VenueShowcaseSection({
           />
 
           <div className="shrink-0">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.3))] bg-white/75 px-3.5 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-bronze-deep,#8C6447)] backdrop-blur-md">
-              <Sparkles className="h-3.5 w-3.5 text-[var(--color-bronze,#BF9270)]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 rounded-2xl border border-[var(--glass-border-warm,rgba(191,146,112,0.3))] bg-white/75 px-3.5 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--color-bronze-deep,#8C6447)] backdrop-blur-md sm:rounded-full sm:tracking-[0.16em]">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[var(--color-bronze,#BF9270)]" aria-hidden="true" />
               <span>Proposed Venue Category · Editable Placeholder</span>
             </span>
           </div>
@@ -101,6 +108,7 @@ export function VenueShowcaseSection({
         >
           {VENUES.map((venue, index) => {
             const hasImageError = Boolean(failedImages[venue.id])
+            const dimensions = getVenueImageDimensions(venue.image)
 
             return (
               <div
@@ -127,11 +135,13 @@ export function VenueShowcaseSection({
                     className="flex h-full flex-col overflow-hidden border-[var(--glass-border-warm,rgba(191,146,112,0.28))] bg-white/62 transition-shadow duration-500 hover:border-[var(--color-bronze,#BF9270)]/55 hover:shadow-[var(--shadow-glass)]"
                   >
                     {/* Visual header */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/70 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
+                    <div className="relative aspect-[16/11] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/70 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
                       {!hasImageError ? (
                         <motion.img
                           src={venue.image}
                           alt={venue.imageAlt}
+                          width={dimensions.width}
+                          height={dimensions.height}
                           loading="lazy"
                           decoding="async"
                           variants={prefersReducedMotion ? undefined : IMAGE_VARIANTS}
@@ -158,7 +168,7 @@ export function VenueShowcaseSection({
                       />
 
                       <div className="absolute inset-x-3.5 top-3.5 flex items-start justify-between gap-2">
-                        <span className="inline-flex items-center rounded-full border border-white/75 bg-white/85 px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md">
+                        <span className="inline-flex items-center rounded-2xl border border-white/75 bg-white/85 px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md sm:rounded-full sm:tracking-[0.15em]">
                           Proposed Venue Category · Editable Placeholder
                         </span>
                       </div>
@@ -171,7 +181,7 @@ export function VenueShowcaseSection({
                           {venue.atmosphereNote}
                         </p>
 
-                        <h3 className="font-display text-2xl font-normal leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
+                        <h3 className="font-display text-2xl font-medium leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
                           {venue.title}
                         </h3>
 

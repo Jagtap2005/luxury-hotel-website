@@ -15,6 +15,18 @@ export interface GalleryLightboxProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/cta-twilight.jpg': { width: 1344, height: 756 },
+  '/images/events-pavilion.jpg': { width: 1344, height: 756 },
+  '/images/hero-resort.jpg': { width: 1344, height: 756 },
+  '/images/rooms-hero.jpg': { width: 1344, height: 756 },
+  '/images/intro-sanctuary.jpg': { width: 864, height: 1152 },
+}
+
+function getLightboxImageDimensions(src: string): { width: number; height: number } {
+  return IMAGE_DIMENSIONS[src] ?? { width: 1152, height: 864 }
+}
+
 /**
  * Accessible, portaled full-screen glassmorphic lightbox for viewing curated
  * gallery imagery with keyboard navigation, focus trapping, and scroll lock.
@@ -31,6 +43,7 @@ export function GalleryLightbox({
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  const restoreFocusRafRef = useRef<number | null>(null)
   const wasOpenRef = useRef(false)
   const onCloseRef = useRef(onClose)
   const onNavigateRef = useRef(onNavigate)
@@ -45,6 +58,9 @@ export function GalleryLightbox({
   const active = currentItem !== undefined
   const canNavigate = items.length > 1
   const imageError = currentItem ? failedImageSrc === currentItem.image : false
+  const imageDimensions = currentItem
+    ? getLightboxImageDimensions(currentItem.image)
+    : { width: 1152, height: 864 }
 
   useEffect(() => {
     onCloseRef.current = onClose
@@ -62,6 +78,15 @@ export function GalleryLightbox({
     itemsLengthRef.current = items.length
   }, [items.length])
 
+  useEffect(() => {
+    return () => {
+      if (restoreFocusRafRef.current !== null) {
+        window.cancelAnimationFrame(restoreFocusRafRef.current)
+        restoreFocusRafRef.current = null
+      }
+    }
+  }, [])
+
   // Body scroll lock, Escape / Arrow key navigation, focus capture/restore, and Tab focus trap
   useEffect(() => {
     if (!active) {
@@ -70,7 +95,11 @@ export function GalleryLightbox({
         const previousElement = previousFocusRef.current
         previousFocusRef.current = null
 
-        window.requestAnimationFrame(() => {
+        if (restoreFocusRafRef.current !== null) {
+          window.cancelAnimationFrame(restoreFocusRafRef.current)
+        }
+        restoreFocusRafRef.current = window.requestAnimationFrame(() => {
+          restoreFocusRafRef.current = null
           if (previousElement && previousElement.isConnected) {
             previousElement.focus()
           }
@@ -220,9 +249,16 @@ export function GalleryLightbox({
   const lightboxContent = (
     <AnimatePresence>
       {active && currentItem && currentIndex !== null ? (
-        <div
+        <motion.div
           key="gallery-lightbox"
           data-lenis-prevent
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{
+            opacity: 0,
+            pointerEvents: 'none',
+            transition: { duration: shouldReduceMotion ? 0.01 : 0.24 },
+          }}
           className="fixed inset-0 z-[70] overflow-y-auto"
         >
           {/* Warm espresso glassmorphic backdrop */}
@@ -264,25 +300,28 @@ export function GalleryLightbox({
                   type="button"
                   onClick={onClose}
                   aria-label="Close image viewer"
-                  className="absolute right-3.5 top-3.5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.34))] bg-[rgba(255,249,243,0.9)] text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
+                  className="absolute right-3.5 top-3.5 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.34))] bg-[rgba(255,249,243,0.9)] text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 {/* Primary image stage with flanking previous/next controls */}
                 <div className="relative h-[48dvh] min-h-[260px] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/85 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70 sm:h-[60dvh] lg:h-[65dvh]">
-                  <AnimatePresence mode="wait" initial={false}>
+                  <AnimatePresence mode="sync" initial={false}>
                     <motion.div
                       key={currentItem.id}
-                      className="h-full w-full"
+                      className="absolute inset-0 flex h-full w-full items-center justify-center p-2 sm:p-4"
                       {...imageCrossfadeMotion}
                     >
                       {!imageError ? (
                         <img
                           src={currentItem.image}
                           alt={currentItem.alt}
+                          width={imageDimensions.width}
+                          height={imageDimensions.height}
+                          decoding="async"
                           onError={() => setFailedImageSrc(currentItem.image)}
-                          className="h-full w-full object-cover object-center"
+                          className="h-full w-full object-contain object-center"
                         />
                       ) : (
                         <div
@@ -301,15 +340,19 @@ export function GalleryLightbox({
                   {/* Soft editorial edge vignette */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(53,40,32,0.34)] via-transparent to-[rgba(53,40,32,0.12)]"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(53,40,32,0.28)] via-transparent to-[rgba(53,40,32,0.08)]"
                   />
 
                   {/* Top-left counter & illustrative preview badge */}
                   <div className="pointer-events-none absolute left-3.5 top-3.5 z-20 flex flex-wrap items-center gap-2 pr-14 sm:left-5 sm:top-5">
                     <span
                       aria-live="polite"
+                      aria-atomic="true"
                       className="inline-flex items-center rounded-full border border-white/60 bg-[rgba(255,249,243,0.88)] px-3.5 py-1 font-sans text-xs font-medium tracking-[0.12em] text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md"
                     >
+                      <span className="sr-only">
+                        {currentItem.title} ({currentItem.category}), frame{' '}
+                      </span>
                       {currentIndex + 1} / {items.length}
                     </span>
 
@@ -376,7 +419,7 @@ export function GalleryLightbox({
               </GlassPanel>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   )

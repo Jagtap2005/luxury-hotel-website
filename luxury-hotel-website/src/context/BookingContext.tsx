@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
@@ -40,6 +41,12 @@ const EMPTY_GUEST: GuestDetailsValues = {
 interface PersistedBookingState {
   draft: BookingDraftState
   confirmation: BookingConfirmationRecord | null
+  syncedQueryKey: string
+  hasLocalEdits: boolean
+}
+
+export interface SyncSearchParamsOptions {
+  isPopNavigation?: boolean
 }
 
 export interface BookingContextValue {
@@ -49,7 +56,7 @@ export interface BookingContextValue {
   dateValidation: StayDateValidationResult
   pricing: BookingPricingBreakdown
   invalidRoomParam: string | null
-  syncFromSearchParams: (params: URLSearchParams) => void
+  syncFromSearchParams: (params: URLSearchParams, options?: SyncSearchParamsOptions) => void
   setSelectedRoomSlug: (slug: string) => void
   updateDates: (dates: Partial<BookingStayDates>) => void
   updateParty: (party: Partial<BookingParty>) => void
@@ -234,22 +241,52 @@ function sanitizeConfirmation(raw: unknown): BookingConfirmationRecord | null {
   }
 }
 
+const BOOKING_QUERY_KEYS = ['room', 'checkIn', 'checkOut', 'adults', 'children', 'rooms'] as const
+
+function buildBookingQueryKey(params: URLSearchParams): string {
+  const normalized = new URLSearchParams()
+  for (const key of BOOKING_QUERY_KEYS) {
+    const val = params.get(key)
+    if (val !== null && val !== '') {
+      normalized.set(key, val)
+    }
+  }
+  return normalized.toString()
+}
+
 function loadPersistedState(): PersistedBookingState {
   if (typeof window === 'undefined') {
-    return { draft: createDefaultDraft(), confirmation: null }
+    return {
+      draft: createDefaultDraft(),
+      confirmation: null,
+      syncedQueryKey: '',
+      hasLocalEdits: false,
+    }
   }
   try {
     const raw = window.localStorage.getItem(BOOKING_STORAGE_KEY)
     if (!raw) {
-      return { draft: createDefaultDraft(), confirmation: null }
+      return {
+        draft: createDefaultDraft(),
+        confirmation: null,
+        syncedQueryKey: '',
+        hasLocalEdits: false,
+      }
     }
     const parsed = JSON.parse(raw) as Record<string, unknown>
     return {
       draft: sanitizeDraft(parsed?.draft),
       confirmation: sanitizeConfirmation(parsed?.confirmation),
+      syncedQueryKey: typeof parsed?.syncedQueryKey === 'string' ? parsed.syncedQueryKey : '',
+      hasLocalEdits: Boolean(parsed?.hasLocalEdits),
     }
   } catch {
-    return { draft: createDefaultDraft(), confirmation: null }
+    return {
+      draft: createDefaultDraft(),
+      confirmation: null,
+      syncedQueryKey: '',
+      hasLocalEdits: false,
+    }
   }
 }
 
@@ -270,11 +307,26 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const [confirmation, setConfirmation] = useState<BookingConfirmationRecord | null>(
     initialState.confirmation,
   )
+  const [syncedQueryKey, setSyncedQueryKey] = useState<string>(initialState.syncedQueryKey)
+  const [hasLocalEdits, setHasLocalEdits] = useState<boolean>(initialState.hasLocalEdits)
   const [invalidRoomParam, setInvalidRoomParam] = useState<string | null>(null)
 
+  const hasMountedRef = useRef(false)
+  const draftRef = useRef(draft)
+  const syncedQueryKeyRef = useRef(syncedQueryKey)
+  const hasLocalEditsRef = useRef(hasLocalEdits)
+
   useEffect(() => {
-    persistState({ draft, confirmation })
-  }, [draft, confirmation])
+    draftRef.current = draft
+    syncedQueryKeyRef.current = syncedQueryKey
+    hasLocalEditsRef.current = hasLocalEdits
+
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true
+      return
+    }
+    persistState({ draft, confirmation, syncedQueryKey, hasLocalEdits })
+  }, [draft, confirmation, syncedQueryKey, hasLocalEdits])
 
   const selectedRoom = useMemo(() => {
     return findRoomBySlugOrId(draft.roomSlug) ?? ALL_ROOMS[0]
@@ -297,40 +349,62 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const hasValidGuestDetails = useMemo(() => isValidGuestDetails(draft.guest), [draft.guest])
 
-  const syncFromSearchParams = useCallback((params: URLSearchParams) => {
-    const roomParam = params.get('room')
-    const checkInParam = params.get('checkIn')
-    const checkOutParam = params.get('checkOut')
-    const adultsParam = parseQueryInt(
-      params.get('adults'),
-      BOOKING_PARTY_LIMITS.adults.min,
-      BOOKING_PARTY_LIMITS.adults.max,
-    )
-    const childrenParam = parseQueryInt(
-      params.get('children'),
-      BOOKING_PARTY_LIMITS.children.min,
-      BOOKING_PARTY_LIMITS.children.max,
-    )
-    const roomsParam = parseQueryInt(
-      params.get('rooms'),
-      BOOKING_PARTY_LIMITS.rooms.min,
-      BOOKING_PARTY_LIMITS.rooms.max,
-    )
-
-    let resolvedRoomSlug: string | undefined
-    if (roomParam !== null && roomParam.trim() !== '') {
-      const matched = findRoomBySlugOrId(roomParam)
-      if (matched) {
-        resolvedRoomSlug = matched.slug
+  const syncFromSearchParams = useCallback(
+    (params: URLSearchParams, options?: SyncSearchParamsOptions) => {
+      const queryKey = buildBookingQueryKey(params)
+      if (!queryKey) {
         setInvalidRoomParam(null)
-      } else {
-        setInvalidRoomParam(roomParam.trim())
+        return
       }
-    } else {
-      setInvalidRoomParam(null)
-    }
 
-    setDraft((prev) => {
+      const isPopNavigation = options?.isPopNavigation ?? false
+      if (
+        isPopNavigation &&
+        syncedQueryKeyRef.current === queryKey &&
+        hasLocalEditsRef.current
+      ) {
+        setInvalidRoomParam(null)
+        return
+      }
+
+      const roomParam = params.get('room')
+      const checkInParam = params.get('checkIn')
+      const checkOutParam = params.get('checkOut')
+      const adultsParam = parseQueryInt(
+        params.get('adults'),
+        BOOKING_PARTY_LIMITS.adults.min,
+        BOOKING_PARTY_LIMITS.adults.max,
+      )
+      const childrenParam = parseQueryInt(
+        params.get('children'),
+        BOOKING_PARTY_LIMITS.children.min,
+        BOOKING_PARTY_LIMITS.children.max,
+      )
+      const roomsParam = parseQueryInt(
+        params.get('rooms'),
+        BOOKING_PARTY_LIMITS.rooms.min,
+        BOOKING_PARTY_LIMITS.rooms.max,
+      )
+
+      let resolvedRoomSlug: string | undefined
+      if (roomParam !== null && roomParam.trim() !== '') {
+        const matched = findRoomBySlugOrId(roomParam)
+        if (matched) {
+          resolvedRoomSlug = matched.slug
+          setInvalidRoomParam(null)
+        } else {
+          setInvalidRoomParam(roomParam.trim())
+        }
+      } else {
+        setInvalidRoomParam(null)
+      }
+
+      syncedQueryKeyRef.current = queryKey
+      hasLocalEditsRef.current = false
+      setSyncedQueryKey(queryKey)
+      setHasLocalEdits(false)
+
+      const prev = draftRef.current
       let nextCheckIn = prev.checkIn
       let nextCheckOut = prev.checkOut
 
@@ -356,10 +430,10 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         nextChildren === prev.children &&
         nextRooms === prev.rooms
       ) {
-        return prev
+        return
       }
 
-      return {
+      const nextDraft: BookingDraftState = {
         ...prev,
         roomSlug: nextRoomSlug,
         checkIn: nextCheckIn,
@@ -368,59 +442,111 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         children: nextChildren,
         rooms: nextRooms,
       }
-    })
-  }, [])
+      draftRef.current = nextDraft
+      setConfirmation(null)
+      setDraft(nextDraft)
+    },
+    [],
+  )
 
   const setSelectedRoomSlug = useCallback((slug: string) => {
     const matched = findRoomBySlugOrId(slug)
     if (!matched) return
     setInvalidRoomParam(null)
-    setDraft((prev) => (prev.roomSlug === matched.slug ? prev : { ...prev, roomSlug: matched.slug }))
+    const prev = draftRef.current
+    if (prev.roomSlug === matched.slug) return
+
+    const nextDraft: BookingDraftState = { ...prev, roomSlug: matched.slug }
+    draftRef.current = nextDraft
+    hasLocalEditsRef.current = true
+    setHasLocalEdits(true)
+    setConfirmation(null)
+    setDraft(nextDraft)
   }, [])
 
   const updateDates = useCallback((dates: Partial<BookingStayDates>) => {
-    setDraft((prev) => ({
+    const prev = draftRef.current
+    const nextCheckIn = dates.checkIn !== undefined ? dates.checkIn : prev.checkIn
+    const nextCheckOut = dates.checkOut !== undefined ? dates.checkOut : prev.checkOut
+    if (nextCheckIn === prev.checkIn && nextCheckOut === prev.checkOut) {
+      return
+    }
+
+    const nextDraft: BookingDraftState = {
       ...prev,
-      checkIn: dates.checkIn !== undefined ? dates.checkIn : prev.checkIn,
-      checkOut: dates.checkOut !== undefined ? dates.checkOut : prev.checkOut,
-    }))
+      checkIn: nextCheckIn,
+      checkOut: nextCheckOut,
+    }
+    draftRef.current = nextDraft
+    hasLocalEditsRef.current = true
+    setHasLocalEdits(true)
+    setConfirmation(null)
+    setDraft(nextDraft)
   }, [])
 
   const updateParty = useCallback((party: Partial<BookingParty>) => {
-    setDraft((prev) => ({
+    const prev = draftRef.current
+    const nextAdults =
+      party.adults !== undefined
+        ? clampPartyValue(
+            party.adults,
+            BOOKING_PARTY_LIMITS.adults.min,
+            BOOKING_PARTY_LIMITS.adults.max,
+            prev.adults,
+          )
+        : prev.adults
+    const nextChildren =
+      party.children !== undefined
+        ? clampPartyValue(
+            party.children,
+            BOOKING_PARTY_LIMITS.children.min,
+            BOOKING_PARTY_LIMITS.children.max,
+            prev.children,
+          )
+        : prev.children
+    const nextRooms =
+      party.rooms !== undefined
+        ? clampPartyValue(
+            party.rooms,
+            BOOKING_PARTY_LIMITS.rooms.min,
+            BOOKING_PARTY_LIMITS.rooms.max,
+            prev.rooms,
+          )
+        : prev.rooms
+
+    if (
+      nextAdults === prev.adults &&
+      nextChildren === prev.children &&
+      nextRooms === prev.rooms
+    ) {
+      return
+    }
+
+    const nextDraft: BookingDraftState = {
       ...prev,
-      adults:
-        party.adults !== undefined
-          ? clampPartyValue(
-              party.adults,
-              BOOKING_PARTY_LIMITS.adults.min,
-              BOOKING_PARTY_LIMITS.adults.max,
-              prev.adults,
-            )
-          : prev.adults,
-      children:
-        party.children !== undefined
-          ? clampPartyValue(
-              party.children,
-              BOOKING_PARTY_LIMITS.children.min,
-              BOOKING_PARTY_LIMITS.children.max,
-              prev.children,
-            )
-          : prev.children,
-      rooms:
-        party.rooms !== undefined
-          ? clampPartyValue(
-              party.rooms,
-              BOOKING_PARTY_LIMITS.rooms.min,
-              BOOKING_PARTY_LIMITS.rooms.max,
-              prev.rooms,
-            )
-          : prev.rooms,
-    }))
+      adults: nextAdults,
+      children: nextChildren,
+      rooms: nextRooms,
+    }
+    draftRef.current = nextDraft
+    hasLocalEditsRef.current = true
+    setHasLocalEdits(true)
+    setConfirmation(null)
+    setDraft(nextDraft)
   }, [])
 
   const updateGuestDetails = useCallback((guest: GuestDetailsValues) => {
-    setDraft((prev) => ({
+    const prev = draftRef.current
+    if (
+      prev.guest.fullName === guest.fullName &&
+      prev.guest.email === guest.email &&
+      prev.guest.phone === guest.phone &&
+      prev.guest.specialRequests === guest.specialRequests
+    ) {
+      return
+    }
+
+    const nextDraft: BookingDraftState = {
       ...prev,
       guest: {
         fullName: guest.fullName,
@@ -428,7 +554,12 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         phone: guest.phone,
         specialRequests: guest.specialRequests,
       },
-    }))
+    }
+    draftRef.current = nextDraft
+    hasLocalEditsRef.current = true
+    setHasLocalEdits(true)
+    setConfirmation(null)
+    setDraft(nextDraft)
   }, [])
 
   const confirmDemoBooking = useCallback((): BookingConfirmationRecord | null => {
@@ -470,16 +601,31 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     }
 
     setConfirmation(record)
-    persistState({ draft, confirmation: record })
+    persistState({
+      draft,
+      confirmation: record,
+      syncedQueryKey: syncedQueryKeyRef.current,
+      hasLocalEdits: hasLocalEditsRef.current,
+    })
     return record
   }, [draft, selectedRoom])
 
   const resetBookingFlow = useCallback(() => {
     const freshDraft = createDefaultDraft()
+    draftRef.current = freshDraft
+    syncedQueryKeyRef.current = ''
+    hasLocalEditsRef.current = false
     setDraft(freshDraft)
     setConfirmation(null)
+    setSyncedQueryKey('')
+    setHasLocalEdits(false)
     setInvalidRoomParam(null)
-    persistState({ draft: freshDraft, confirmation: null })
+    persistState({
+      draft: freshDraft,
+      confirmation: null,
+      syncedQueryKey: '',
+      hasLocalEdits: false,
+    })
   }, [])
 
   const value = useMemo<BookingContextValue>(

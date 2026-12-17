@@ -164,7 +164,7 @@ function FacilityCategoryCard({
           <div
             className={cn(
               'relative shrink-0 overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/80 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70',
-              isFeatured && 'aspect-[16/10] w-full lg:aspect-auto lg:min-h-[340px] lg:flex-1',
+              isFeatured && 'aspect-[16/10] w-full lg:aspect-auto lg:min-h-[280px] lg:flex-1',
               isWide && 'aspect-[16/10] w-full lg:aspect-[4/3] lg:w-[46%] lg:self-stretch',
               !isFeatured && !isWide && 'aspect-[16/10] w-full',
             )}
@@ -280,6 +280,7 @@ function FacilityDetailsModal({
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  const restoreFocusRafRef = useRef<number | null>(null)
   const skipFocusRestoreRef = useRef(false)
   const wasOpenRef = useRef(false)
   const onCloseRef = useRef(onClose)
@@ -293,6 +294,15 @@ function FacilityDetailsModal({
   }, [onClose])
 
   useEffect(() => {
+    return () => {
+      if (restoreFocusRafRef.current !== null) {
+        window.cancelAnimationFrame(restoreFocusRafRef.current)
+        restoreFocusRafRef.current = null
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     if (!active) {
       if (wasOpenRef.current) {
         wasOpenRef.current = false
@@ -302,7 +312,11 @@ function FacilityDetailsModal({
         previousFocusRef.current = null
 
         if (!shouldSkipRestore && previousElement) {
-          window.requestAnimationFrame(() => {
+          if (restoreFocusRafRef.current !== null) {
+            window.cancelAnimationFrame(restoreFocusRafRef.current)
+          }
+          restoreFocusRafRef.current = window.requestAnimationFrame(() => {
+            restoreFocusRafRef.current = null
             if (previousElement.isConnected) {
               previousElement.focus()
             }
@@ -388,13 +402,13 @@ function FacilityDetailsModal({
     ? {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.01 },
       }
     : {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.25, ease: LUXURY_EASE },
       }
 
@@ -402,13 +416,13 @@ function FacilityDetailsModal({
     ? {
         initial: { opacity: 0 },
         animate: { opacity: 1 },
-        exit: { opacity: 0 },
+        exit: { opacity: 0, pointerEvents: 'none' as const },
         transition: { duration: 0.01 },
       }
     : {
         initial: { opacity: 0, y: 16, scale: 0.985 },
         animate: { opacity: 1, y: 0, scale: 1 },
-        exit: { opacity: 0, y: 12, scale: 0.985 },
+        exit: { opacity: 0, y: 12, scale: 0.985, pointerEvents: 'none' as const },
         transition: { duration: 0.3, ease: LUXURY_EASE },
       }
 
@@ -418,32 +432,25 @@ function FacilityDetailsModal({
         <div
           key="facility-details-modal"
           data-lenis-prevent
-          className="fixed inset-0 z-[60] overflow-y-auto"
+          className="pointer-events-none fixed inset-0 z-[60] overflow-y-auto"
         >
           {/* Frosted dark-brown backdrop */}
           <motion.div
             aria-hidden="true"
             onClick={onClose}
-            className="fixed inset-0 bg-[rgba(53,40,32,0.48)] backdrop-blur-md"
+            className="pointer-events-auto fixed inset-0 bg-[rgba(53,40,32,0.48)] backdrop-blur-md"
             {...backdropMotion}
           />
 
-          {/* Centering wrapper; clicks outside the card dismiss the dialog */}
-          <div
-            onClick={(event) => {
-              if (event.target === event.currentTarget) {
-                onClose()
-              }
-            }}
-            className="relative flex min-h-full items-center justify-center p-3 sm:p-6 lg:p-8"
-          >
+          {/* Centering wrapper; clicks outside the card hit the backdrop to dismiss */}
+          <div className="pointer-events-none relative flex min-h-full items-center justify-center p-3 sm:p-6 lg:p-8">
             <motion.div
               ref={dialogRef}
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
               aria-describedby={descriptionId}
-              className="relative z-10 w-full max-w-4xl"
+              className="pointer-events-auto relative z-10 w-full max-w-4xl"
               {...panelMotion}
             >
               <GlassPanel
@@ -458,18 +465,19 @@ function FacilityDetailsModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close facility concept details"
-                  className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.32))] bg-white/88 text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
+                  className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.32))] bg-white/88 text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 motion-reduce:transition-none sm:right-5 sm:top-5"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Left: Visual preview */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/85 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70 lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[26rem]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/85 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70 lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[22rem]">
                     {!imageError ? (
                       <img
                         src={facility.image}
                         alt={facility.imageAlt}
+                        decoding="async"
                         onError={() => setFailedImageSrc(facility.image)}
                         className="h-full w-full object-cover object-center"
                       />
@@ -601,6 +609,14 @@ export function FacilitiesShowcaseSection({
 }: FacilitiesShowcaseSectionProps) {
   const prefersReducedMotion = Boolean(useReducedMotion())
   const [selectedFacility, setSelectedFacility] = useState<FacilityCategoryItem | null>(null)
+  const jumpRafIdsRef = useRef<number[]>([])
+
+  useEffect(() => {
+    return () => {
+      jumpRafIdsRef.current.forEach((rafId) => window.cancelAnimationFrame(rafId))
+      jumpRafIdsRef.current = []
+    }
+  }, [])
 
   const spanClasses = useMemo(
     () => buildResponsiveSpanClasses(categories),
@@ -615,8 +631,11 @@ export function FacilitiesShowcaseSection({
     (experienceId: string) => {
       setSelectedFacility(null)
 
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
+      jumpRafIdsRef.current.forEach((rafId) => window.cancelAnimationFrame(rafId))
+      jumpRafIdsRef.current = []
+
+      const outerId = window.requestAnimationFrame(() => {
+        const innerId = window.requestAnimationFrame(() => {
           const target = document.getElementById(experienceId)
           if (!target) return
 
@@ -624,8 +643,17 @@ export function FacilitiesShowcaseSection({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
             block: 'start',
           })
+
+          const headingTarget =
+            document.getElementById(`${experienceId}-heading`) ?? target
+          if (!headingTarget.hasAttribute('tabindex')) {
+            headingTarget.setAttribute('tabindex', '-1')
+          }
+          headingTarget.focus({ preventScroll: true })
         })
+        jumpRafIdsRef.current.push(innerId)
       })
+      jumpRafIdsRef.current.push(outerId)
     },
     [prefersReducedMotion],
   )
@@ -635,10 +663,10 @@ export function FacilitiesShowcaseSection({
       id={id}
       data-reveal-section
       aria-label="Spaces and Guest Experiences"
-      className={cn('relative scroll-mt-24 py-16 sm:py-20 lg:py-24', className)}
+      className={cn('relative scroll-mt-24 py-14 sm:py-16 lg:py-20', className)}
     >
       <Container>
-        <div data-reveal-item className="mb-10 sm:mb-12 lg:mb-14">
+        <div data-reveal-item className="mb-8 sm:mb-10 lg:mb-12">
           <SectionHeading
             eyebrow="Suggested Categories · Configurable Placeholders"
             title="Spaces & Guest Experiences"

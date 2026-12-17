@@ -48,7 +48,7 @@ export function FacilitiesPreviewSection() {
     <section
       data-reveal-section
       aria-label="Facilities and Sanctuary Amenities"
-      className="relative overflow-hidden border-y border-[var(--color-bronze,#BF9270)]/15 bg-ivory-soft/60 py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden border-y border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/60 py-14 sm:py-20 lg:py-20"
     >
       <div
         aria-hidden="true"
@@ -58,7 +58,7 @@ export function FacilitiesPreviewSection() {
       <Container className="relative z-10">
         <div
           data-reveal-item
-          className="mb-12 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between"
+          className="mb-8 flex flex-col gap-6 md:mb-10 md:flex-row md:items-end md:justify-between"
         >
           <SectionHeading
             eyebrow="Sanctuary Amenities"
@@ -99,12 +99,14 @@ export function FacilitiesPreviewSection() {
                 <Link
                   to="/facilities"
                   aria-label={`${facility.title} — ${facility.placeholderNote}`}
-                  className="group relative block h-full overflow-hidden rounded-3xl border border-white/65 bg-[var(--color-beige,#EDCDBB)]/35 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-glass)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
+                  className="group relative block h-full overflow-hidden rounded-3xl border border-white/65 bg-[var(--color-beige,#EDCDBB)]/35 shadow-[var(--shadow-soft)] transition-shadow duration-500 hover:shadow-[var(--shadow-glass)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[var(--color-beige,#EDCDBB)]/50">
+                  <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[var(--color-beige,#EDCDBB)]/50 sm:aspect-[4/4.3] lg:aspect-[5/5.2]">
                     <motion.img
                       src={facility.image}
                       alt={facility.imageAlt}
+                      width={1152}
+                      height={864}
                       loading="lazy"
                       decoding="async"
                       variants={prefersReducedMotion ? undefined : IMAGE_VARIANTS}
@@ -135,17 +137,17 @@ export function FacilitiesPreviewSection() {
                           </h3>
                           <span
                             aria-hidden="true"
-                            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/35 bg-white/60 text-[var(--color-brown,#352820)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/35 bg-white/60 text-[var(--color-brown,#352820)] transition-transform duration-300 motion-reduce:transition-none motion-reduce:transform-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                           >
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
                         </div>
 
-                        <p className="mt-2 line-clamp-3 font-sans text-sm leading-relaxed text-[var(--color-brown,#352820)]/78">
+                        <p className="mt-1.5 line-clamp-2 font-sans text-sm leading-relaxed text-[var(--color-brown,#352820)]/78">
                           {facility.description}
                         </p>
 
-                        <p className="mt-3 border-t border-[var(--color-bronze,#BF9270)]/20 pt-2.5 font-sans text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-[var(--color-bronze-deep,#8C6447)]">
+                        <p className="mt-2.5 border-t border-[var(--color-bronze,#BF9270)]/20 pt-2 font-sans text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-[var(--color-bronze-deep,#8C6447)]">
                           {facility.placeholderNote}
                         </p>
                       </GlassPanel>

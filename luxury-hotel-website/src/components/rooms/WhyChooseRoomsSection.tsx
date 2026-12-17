@@ -64,12 +64,12 @@ export function WhyChooseRoomsSection({ className }: WhyChooseRoomsSectionProps)
       data-reveal-section=""
       aria-label="Sanctuary living principles"
       className={cn(
-        'relative border-t border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/55 py-20 sm:py-24 lg:py-28',
+        'relative border-t border-[var(--color-bronze,#BF9270)]/15 bg-[var(--color-ivory-soft,#FFF7F0)]/55 py-14 sm:py-20 lg:py-20',
         className,
       )}
     >
       <Container>
-        <div data-reveal-item="" className="mb-12 sm:mb-14">
+        <div data-reveal-item="" className="mb-8 sm:mb-10">
           <SectionHeading
             as="h2"
             align="center"

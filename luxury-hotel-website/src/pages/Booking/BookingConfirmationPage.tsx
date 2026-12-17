@@ -44,7 +44,7 @@ export function BookingConfirmationPage() {
   useSmoothScroll()
   const navigate = useNavigate()
   const shouldReduceMotion = useReducedMotion()
-  const { confirmation, resetBookingFlow } = useBooking()
+  const { allRooms, confirmation, resetBookingFlow } = useBooking()
 
   const [copied, setCopied] = useState(false)
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null)
@@ -147,6 +147,14 @@ export function BookingConfirmationPage() {
   }
 
   const imageError = failedImageSrc === confirmation.roomImage
+  const matchedRoom = allRooms.find((room) => room.slug === confirmation.roomSlug)
+  const roomImageAlt =
+    matchedRoom?.imageAlt ??
+    `${confirmation.roomName} — ${confirmation.roomCategory} demonstration preview`
+  const isPortraitImage = confirmation.roomImage.includes('intro-sanctuary')
+  const isWideImage = confirmation.roomImage.includes('hero-resort')
+  const imageWidth = isPortraitImage ? 864 : isWideImage ? 1344 : 1152
+  const imageHeight = isPortraitImage ? 1152 : isWideImage ? 756 : 864
   const createdLabel = formatCreatedAt(confirmation.createdAtIso)
   const trimmedSpecialRequests = confirmation.guest.specialRequests.trim()
 
@@ -208,7 +216,7 @@ export function BookingConfirmationPage() {
                 type="button"
                 onClick={handleCopyReference}
                 aria-label={copied ? 'Demo reference copied' : 'Copy demo reference code'}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-bronze,#BF9270)]/40 bg-[var(--color-ivory-soft,#FFF7F0)] px-3 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-beige,#EDCDBB)]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)]"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-[var(--color-bronze,#BF9270)]/40 bg-[var(--color-ivory-soft,#FFF7F0)] px-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-beige,#EDCDBB)]/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] sm:min-h-9 sm:px-3"
               >
                 {copied ? (
                   <>
@@ -267,7 +275,10 @@ export function BookingConfirmationPage() {
                   {!imageError ? (
                     <img
                       src={confirmation.roomImage}
-                      alt={confirmation.roomName}
+                      alt={roomImageAlt}
+                      width={imageWidth}
+                      height={imageHeight}
+                      decoding="async"
                       onError={() => setFailedImageSrc(confirmation.roomImage)}
                       className="h-full w-full object-cover object-center"
                     />
@@ -288,9 +299,9 @@ export function BookingConfirmationPage() {
                   <span className="inline-flex items-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-[var(--color-ivory-soft,#FFF7F0)]/90 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.15em] text-[var(--color-bronze-deep,#8C6447)]">
                     {confirmation.roomCategory}
                   </span>
-                  <h3 className="mt-2 font-display text-2xl font-medium text-[var(--color-brown,#352820)]">
+                  <h2 className="mt-2 font-display text-2xl font-medium text-[var(--color-brown,#352820)]">
                     {confirmation.roomName}
-                  </h3>
+                  </h2>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-sans text-xs text-[var(--ink-secondary,#6E5647)]">
                     <span className="inline-flex items-center gap-1.5">
                       <Users
@@ -419,9 +430,9 @@ export function BookingConfirmationPage() {
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-bronze-deep,#8C6447)]">
                 Summary of Charges
               </p>
-              <h3 className="mt-1 font-display text-2xl font-medium text-[var(--color-brown,#352820)]">
+              <h2 className="mt-1 font-display text-2xl font-medium text-[var(--color-brown,#352820)]">
                 Estimated Demo Total
-              </h3>
+              </h2>
 
               <dl className="mt-5 flex flex-col gap-3 border-t border-[var(--color-bronze,#BF9270)]/20 pt-4 font-sans text-sm">
                 <div className="flex items-baseline justify-between gap-3 text-[var(--ink-secondary,#6E5647)]">

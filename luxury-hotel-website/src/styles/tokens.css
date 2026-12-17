@@ -14,7 +14,11 @@
 
   /* Extended Tonal Scale */
   --color-ivory-soft: #FFF7F0;
+  --color-ivory-warm: #F6E0D0;
+  --color-peach-warm: #F6DFCE;
+  --color-bronze-light: #D6AE92;
   --color-bronze-deep: #8C6447;
+  --color-brown-hover: #49372C;
   --color-espresso: var(--color-brown);
   --color-taupe: #6E5647;
 
@@ -25,7 +29,7 @@
   --surface-accent: var(--color-peach);
   --ink-primary: var(--color-brown);
   --ink-secondary: #6E5647;
-  --ink-accent: var(--color-bronze);
+  --ink-accent: var(--color-bronze-deep);
 
   /* Glassmorphism Tokens */
   --glass-bg: rgba(255, 255, 255, 0.42);
@@ -43,7 +47,7 @@
     165deg,
     var(--color-ivory-soft) 0%,
     var(--color-ivory) 55%,
-    #F6E0D0 100%
+    var(--color-ivory-warm) 100%
   );
 
   /* Light Luxury Shadows */

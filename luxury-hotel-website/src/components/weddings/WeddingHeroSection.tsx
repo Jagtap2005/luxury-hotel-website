@@ -57,9 +57,9 @@ export function WeddingHeroSection({
     <section
       aria-labelledby="wedding-hero-heading"
       className={cn(
-        'relative isolate flex min-h-[88dvh] w-full items-center overflow-hidden lg:min-h-[94dvh]',
-        'bg-[linear-gradient(145deg,#FFF7F0_0%,#FFEDDD_42%,#EDCDBB_78%,#D6AE92_100%)]',
-        'pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28',
+        'relative isolate flex min-h-dvh w-full items-center overflow-hidden',
+        'bg-[linear-gradient(145deg,var(--color-ivory-soft,#FFF7F0)_0%,var(--color-ivory,#FFEDDD)_42%,var(--color-beige,#EDCDBB)_78%,var(--color-bronze-light,#D6AE92)_100%)]',
+        'pt-24 pb-12 sm:pt-28 sm:pb-16',
         className,
       )}
     >
@@ -79,7 +79,9 @@ export function WeddingHeroSection({
         {!imageFailed ? (
           <img
             src="/images/events-pavilion.jpg"
-            alt="Sunlit luxury wedding pavilion dressed in ivory drapery and warm floral arrangements"
+            alt=""
+            width={1344}
+            height={756}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -114,7 +116,7 @@ export function WeddingHeroSection({
       <Container className="relative z-10">
         <div className="max-w-2xl lg:max-w-3xl">
           {/* Eyebrow Pill */}
-          <div data-wedding-hero-reveal="" className="mb-6 inline-flex">
+          <div data-wedding-hero-reveal="" className="mb-4 inline-flex sm:mb-5">
             <motion.span
               whileHover={prefersReducedMotion ? undefined : { y: -1 }}
               transition={{ duration: 0.25, ease: LUXURY_EASE }}
@@ -132,7 +134,7 @@ export function WeddingHeroSection({
           <h1
             id="wedding-hero-heading"
             data-wedding-hero-reveal=""
-            className="font-display text-[clamp(2.75rem,6vw,5.15rem)] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
+            className="font-display text-[clamp(2.15rem,5.2vw,4.65rem)] leading-[1.03] font-medium tracking-[-0.025em] text-[var(--color-brown,#352820)]"
           >
             Your Forever Begins{' '}
             <span className="italic font-normal text-[var(--color-bronze-deep,#8C6447)]">
@@ -143,7 +145,7 @@ export function WeddingHeroSection({
           {/* Romantic Lead Tagline */}
           <p
             data-wedding-hero-reveal=""
-            className="mt-5 font-display text-xl leading-snug italic text-[var(--color-brown,#352820)]/90 sm:text-2xl"
+            className="mt-4 font-display text-xl leading-snug italic text-[var(--color-brown,#352820)]/90 sm:text-2xl"
           >
             An extraordinary setting for an extraordinary love story.
           </p>
@@ -151,7 +153,7 @@ export function WeddingHeroSection({
           {/* Editable Supporting Paragraph */}
           <p
             data-wedding-hero-reveal=""
-            className="mt-4 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:text-lg sm:leading-[1.72]"
+            className="mt-3 max-w-xl font-sans text-base leading-relaxed font-normal text-[var(--ink-secondary,#6E5647)] sm:mt-4 sm:text-lg sm:leading-[1.68]"
           >
             From candlelit vows beneath open skies to multi-day family gatherings and bespoke
             executive retreats, shape an unhurried celebration tailored around warmth, architecture,

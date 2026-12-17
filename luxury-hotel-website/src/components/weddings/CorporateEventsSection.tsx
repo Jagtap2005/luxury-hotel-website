@@ -70,8 +70,8 @@ export function CorporateEventsSection({
       aria-label="Corporate Events and Private Gatherings"
       className={cn(
         'relative scroll-mt-24 overflow-hidden border-y border-[var(--color-bronze,#BF9270)]/20',
-        'bg-[linear-gradient(155deg,#FFF7F0_0%,#F6DFCE_48%,#EDCDBB_100%)]',
-        'py-20 sm:py-24 lg:py-32',
+        'bg-[linear-gradient(155deg,var(--color-ivory-soft,#FFF7F0)_0%,var(--color-peach-warm,#F6DFCE)_48%,var(--color-beige,#EDCDBB)_100%)]',
+        'py-14 sm:py-20 lg:py-20',
         className,
       )}
     >
@@ -86,18 +86,20 @@ export function CorporateEventsSection({
       />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
           {/* Left Column: Architectural Visual + Dark-Warm Editorial Note Card */}
           <div className="relative lg:col-span-5">
             <div
               data-reveal-item
               className="relative overflow-hidden rounded-[2rem] border border-white/65 bg-[var(--color-brown,#352820)]/10 shadow-[var(--shadow-glass)]"
             >
-              <div className="relative aspect-[4/4.8] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[4/5.2]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[16/11] lg:max-h-[450px]">
                 {!imageError ? (
                   <img
                     src="/images/intro-sanctuary.jpg"
                     alt="Sunlit architectural courtyard sanctuary configured as a visual placeholder for executive gatherings and private corporate hosting"
+                    width={864}
+                    height={1152}
                     loading="lazy"
                     decoding="async"
                     data-parallax-media
@@ -107,7 +109,7 @@ export function CorporateEventsSection({
                 ) : (
                   <div
                     aria-hidden="true"
-                    className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#49372C] via-[#352820] to-[#241B15] p-8 text-center text-[var(--color-ivory,#FFEDDD)]"
+                    className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[var(--color-brown-hover,#49372C)] via-[var(--color-brown,#352820)] to-[#241B15] p-8 text-center text-[var(--color-ivory,#FFEDDD)]"
                   >
                     <Compass className="h-8 w-8 text-[var(--color-bronze,#BF9270)]" />
                     <span className="font-display text-2xl">
@@ -139,7 +141,7 @@ export function CorporateEventsSection({
               whileHover={prefersReducedMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.35, ease: LUXURY_EASE }}
               aria-label="Configurable corporate hospitality note"
-              className="relative z-10 mx-4 -mt-12 rounded-3xl border border-[var(--color-bronze,#BF9270)]/35 bg-[#352820]/92 p-6 text-[var(--color-ivory,#FFEDDD)] shadow-[0_20px_50px_-14px_rgba(53,40,32,0.42)] backdrop-blur-xl sm:mx-6 sm:-mt-16 lg:-mr-6 lg:ml-6"
+              className="relative z-10 mx-4 -mt-12 rounded-3xl border border-[var(--color-bronze,#BF9270)]/35 bg-[var(--color-brown,#352820)]/92 p-6 text-[var(--color-ivory,#FFEDDD)] shadow-[0_20px_50px_-14px_rgba(53,40,32,0.42)] backdrop-blur-xl sm:mx-6 sm:-mt-16 lg:-mr-6 lg:ml-6"
             >
               <div className="flex items-center justify-between gap-3 border-b border-white/15 pb-3">
                 <span className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-[var(--color-peach,#E3B7A0)]">
@@ -206,7 +208,7 @@ export function CorporateEventsSection({
                           <span className="block font-sans text-[0.65rem] font-medium uppercase tracking-[0.18em] text-[var(--color-bronze-deep,#8C6447)]">
                             {format.category}
                           </span>
-                          <h3 className="mt-1 font-display text-2xl font-normal leading-tight text-[var(--color-brown,#352820)]">
+                          <h3 className="mt-1 font-display text-2xl font-medium leading-tight text-[var(--color-brown,#352820)]">
                             {format.title}
                           </h3>
                           <p className="mt-2 font-sans text-sm leading-relaxed text-[var(--ink-secondary,#6E5647)]">

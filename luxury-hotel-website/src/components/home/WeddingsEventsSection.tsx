@@ -19,7 +19,7 @@ export function WeddingsEventsSection() {
     <section
       data-reveal-section
       aria-label="Weddings and Private Gatherings"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden py-14 sm:py-20 lg:py-20"
     >
       <Container>
         <div className="grid grid-cols-1 items-center lg:grid-cols-12">
@@ -28,10 +28,12 @@ export function WeddingsEventsSection() {
             data-reveal-item
             className="relative overflow-hidden rounded-3xl border border-white/60 bg-[var(--color-beige,#EDCDBB)]/45 shadow-[var(--shadow-glass)] lg:col-span-8 lg:col-start-1 lg:row-start-1"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[16/10] lg:min-h-[34rem]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/11] lg:aspect-[16/10] lg:min-h-[26rem] xl:min-h-[30rem]">
               <img
                 src="/images/events-pavilion.jpg"
                 alt="Sunlit architectural glass pavilion prepared for an intimate wedding or private gathering placeholder"
+                width={1344}
+                height={756}
                 loading="lazy"
                 decoding="async"
                 data-parallax-media

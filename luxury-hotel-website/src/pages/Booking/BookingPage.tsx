@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react'
 import { AlertCircle } from 'lucide-react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { BookingLayoutShell } from '@/components/booking/BookingLayoutShell'
 import { BookingSummaryCard } from '@/components/booking/BookingSummaryCard'
 import { DateGuestSelector } from '@/components/booking/DateGuestSelector'
@@ -17,14 +17,17 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll'
  */
 export function BookingPage() {
   const [searchParams] = useSearchParams()
+  const navigationType = useNavigationType()
   const navigate = useNavigate()
   const { dateValidation, invalidRoomParam, syncFromSearchParams } = useBooking()
 
   useSmoothScroll()
 
   useEffect(() => {
-    syncFromSearchParams(searchParams)
-  }, [searchParams, syncFromSearchParams])
+    syncFromSearchParams(searchParams, {
+      isPopNavigation: navigationType === 'POP',
+    })
+  }, [searchParams, navigationType, syncFromSearchParams])
 
   const handleProceedToReview = useCallback(() => {
     if (!dateValidation.isValid) {

@@ -24,6 +24,15 @@ export interface RoomDetailsModalProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/hero-resort.jpg': { width: 1344, height: 756 },
+  '/images/intro-sanctuary.jpg': { width: 864, height: 1152 },
+}
+
+function getRoomImageDimensions(src: string): { width: number; height: number } {
+  return IMAGE_DIMENSIONS[src] ?? { width: 1152, height: 864 }
+}
+
 /**
  * Accessible, portaled glassmorphic modal presenting full room specifications,
  * amenities, demo placeholder pricing, and a deep-linked booking CTA.
@@ -40,16 +49,27 @@ export function RoomDetailsModal({
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  const restoreFocusRafRef = useRef<number | null>(null)
   const wasOpenRef = useRef(false)
   const onCloseRef = useRef(onClose)
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null)
 
   const active = isOpen && room !== null
   const imageError = room ? failedImageSrc === room.image : false
+  const imageDimensions = room ? getRoomImageDimensions(room.image) : { width: 1152, height: 864 }
 
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
+
+  useEffect(() => {
+    return () => {
+      if (restoreFocusRafRef.current !== null) {
+        window.cancelAnimationFrame(restoreFocusRafRef.current)
+        restoreFocusRafRef.current = null
+      }
+    }
+  }, [])
 
   // Body scroll lock, Escape dismissal, focus capture/restore, and Tab focus trap
   useEffect(() => {
@@ -59,7 +79,11 @@ export function RoomDetailsModal({
         const previousElement = previousFocusRef.current
         previousFocusRef.current = null
 
-        window.requestAnimationFrame(() => {
+        if (restoreFocusRafRef.current !== null) {
+          window.cancelAnimationFrame(restoreFocusRafRef.current)
+        }
+        restoreFocusRafRef.current = window.requestAnimationFrame(() => {
+          restoreFocusRafRef.current = null
           if (previousElement && previousElement.isConnected) {
             previousElement.focus()
           }
@@ -174,9 +198,16 @@ export function RoomDetailsModal({
   const modalContent = (
     <AnimatePresence>
       {active && room ? (
-        <div
+        <motion.div
           key="room-details-modal"
           data-lenis-prevent
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
+          exit={{
+            opacity: 0,
+            pointerEvents: 'none',
+            transition: { duration: shouldReduceMotion ? 0.01 : 0.32 },
+          }}
           className="fixed inset-0 z-[60] overflow-y-auto"
         >
           {/* Frosted dark-brown backdrop */}
@@ -218,18 +249,21 @@ export function RoomDetailsModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close room details"
-                  className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.32))] bg-white/88 text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
+                  className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--glass-border-warm,rgba(191,146,112,0.32))] bg-white/88 text-[var(--color-brown,#352820)] shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-[var(--color-beige,#EDCDBB)]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 sm:right-5 sm:top-5"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   {/* Left: Luxury room photography */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/85 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70 lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[34rem]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/85 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/70 lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[26rem]">
                     {!imageError ? (
                       <img
                         src={room.image}
                         alt={room.imageAlt}
+                        width={imageDimensions.width}
+                        height={imageDimensions.height}
+                        decoding="async"
                         onError={() => setFailedImageSrc(room.image)}
                         className="h-full w-full object-cover object-center"
                       />
@@ -405,7 +439,6 @@ export function RoomDetailsModal({
                         to={bookingHref}
                         variant="primary"
                         size="md"
-                        onClick={onClose}
                         rightIcon={<ArrowRight className="h-4 w-4" />}
                       >
                         Book This Room
@@ -416,7 +449,7 @@ export function RoomDetailsModal({
               </GlassPanel>
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       ) : null}
     </AnimatePresence>
   )
@@ -427,3 +460,5 @@ export function RoomDetailsModal({
 
   return createPortal(modalContent, document.body)
 }
+
+export default RoomDetailsModal

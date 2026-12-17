@@ -17,7 +17,7 @@ export function BrandLogo({
   compact = false,
 }: BrandLogoProps) {
   return (
-    <div className={cn('inline-flex items-center gap-3 select-none', className)}>
+    <div className={cn('inline-flex items-center select-none', compact ? 'gap-2 sm:gap-3' : 'gap-3', className)}>
       <span
         className={cn(
           'relative inline-flex shrink-0 items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/45 bg-white/55 text-[var(--color-brown,#352820)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]',
@@ -58,8 +58,10 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-display font-medium uppercase tracking-[0.18em] text-[var(--color-brown,#352820)]',
-            compact ? 'text-base sm:text-lg' : 'text-lg sm:text-xl',
+            'font-display font-medium uppercase text-[var(--color-brown,#352820)]',
+            compact
+              ? 'text-sm tracking-[0.13em] sm:text-base sm:tracking-[0.18em] lg:text-lg'
+              : 'text-lg tracking-[0.18em] sm:text-xl',
           )}
         >
           {brandName}

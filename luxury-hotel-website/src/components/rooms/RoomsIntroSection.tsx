@@ -37,7 +37,7 @@ export function RoomsIntroSection({ className }: RoomsIntroSectionProps) {
     <section
       data-reveal-section=""
       aria-labelledby="rooms-intro-heading"
-      className={cn('relative py-16 sm:py-22 lg:py-24', className)}
+      className={cn('relative py-14 sm:py-16 lg:py-20', className)}
     >
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">

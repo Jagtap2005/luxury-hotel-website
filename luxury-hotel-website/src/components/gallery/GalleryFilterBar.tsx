@@ -70,8 +70,8 @@ export function GalleryFilterBar({
                     aria-pressed={isActive}
                     onClick={() => onCategoryChange(category)}
                     className={cn(
-                      'relative inline-flex max-w-full cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-[0.06em] transition-colors duration-200 select-none sm:px-4.5 sm:text-[13px]',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]',
+                      'relative inline-flex min-h-11 sm:min-h-10 max-w-full cursor-pointer items-center justify-center rounded-full border px-4 py-2 font-sans text-xs font-medium tracking-[0.06em] transition-colors duration-200 select-none sm:px-4.5 sm:text-[13px]',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-ivory-soft,#FFF7F0)]',
                       isActive
                         ? 'border-transparent text-[var(--color-ivory,#FFEDDD)]'
                         : 'border-[var(--color-bronze,#BF9270)]/30 bg-white/60 text-[var(--color-brown,#352820)] hover:border-[var(--color-bronze,#BF9270)]/60 hover:bg-white/85',

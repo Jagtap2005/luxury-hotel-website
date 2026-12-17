@@ -1,7 +1,15 @@
 import { useId, useMemo } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { addDays, differenceInCalendarDays, format, isAfter, parseISO, startOfToday } from 'date-fns'
+import {
+  addDays,
+  differenceInCalendarDays,
+  format,
+  isAfter,
+  isBefore,
+  parseISO,
+  startOfToday,
+} from 'date-fns'
 import { BedDouble, Calendar, Minus, Plus, Search, Users } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { z } from 'zod'
@@ -141,7 +149,7 @@ function CounterField({
         aria-labelledby={labelId}
         aria-describedby={error ? errorId : undefined}
         className={cn(
-          'flex h-11 w-full items-center justify-between rounded-xl border bg-white/70 px-2.5 text-[var(--color-brown,#352820)] transition-colors duration-200',
+          'flex h-12 w-full items-center justify-between rounded-xl border bg-white/70 px-2.5 text-[var(--color-brown,#352820)] transition-colors duration-200 sm:h-11',
           error
             ? 'border-[var(--color-bronze-deep,#8C6447)] bg-[var(--color-beige,#EDCDBB)]/30'
             : 'border-[var(--color-bronze,#BF9270)]/35 hover:border-[var(--color-bronze,#BF9270)]/65',
@@ -152,7 +160,7 @@ function CounterField({
           onClick={decrement}
           disabled={value <= min}
           aria-label={`Decrease ${label.toLowerCase()}`}
-          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/75 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/75 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
         >
           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -169,7 +177,7 @@ function CounterField({
           onClick={increment}
           disabled={value >= max}
           aria-label={`Increase ${label.toLowerCase()}`}
-          className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/75 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze,#BF9270)] disabled:cursor-not-allowed disabled:opacity-35"
+          className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--color-bronze,#BF9270)]/30 bg-white/75 text-[var(--color-brown,#352820)] transition-colors duration-200 hover:border-[var(--color-bronze-deep,#8C6447)] hover:bg-[var(--color-ivory,#FFEDDD)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-bronze-deep,#8C6447)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -229,6 +237,13 @@ export function BookingWidget({ className }: BookingWidgetProps) {
     name: ['checkIn', 'checkOut', 'adults', 'children', 'rooms'],
   })
 
+  const minCheckOutStr = useMemo(() => {
+    const today = startOfToday()
+    const parsedCheckIn = parseValidIsoDate(checkInValue)
+    const isValidCheckIn = parsedCheckIn !== null && !isBefore(parsedCheckIn, today)
+    return format(addDays(isValidCheckIn ? parsedCheckIn : today, 1), 'yyyy-MM-dd')
+  }, [checkInValue])
+
   const nightCount = useMemo(() => {
     const start = parseValidIsoDate(checkInValue)
     const end = parseValidIsoDate(checkOutValue)
@@ -276,7 +291,7 @@ export function BookingWidget({ className }: BookingWidgetProps) {
           className="border-[var(--color-bronze,#BF9270)]/30 p-4 sm:p-6 lg:px-6 lg:py-5"
         >
           <form onSubmit={handleSubmit(onSubmit)} noValidate>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1.18fr)_minmax(0,0.88fr)_minmax(0,0.88fr)_minmax(0,0.88fr)_auto] lg:items-start lg:gap-3 xl:gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,1.18fr)_minmax(0,0.88fr)_minmax(0,0.88fr)_minmax(0,0.88fr)_auto] xl:items-start xl:gap-4">
               {/* Check-in Date */}
               <div className="min-w-0">
                 <label
@@ -296,7 +311,7 @@ export function BookingWidget({ className }: BookingWidgetProps) {
                   aria-invalid={errors.checkIn ? 'true' : 'false'}
                   aria-describedby={errors.checkIn ? checkInErrorId : undefined}
                   className={cn(
-                    'h-11 w-full min-w-0 rounded-xl border bg-white/70 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze,#BF9270)]/35',
+                    'h-11 w-full min-w-0 max-w-full appearance-none rounded-xl border bg-white/70 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze-deep,#8C6447)]/50',
                     errors.checkIn
                       ? 'border-[var(--color-bronze-deep,#8C6447)] bg-[var(--color-beige,#EDCDBB)]/30'
                       : 'border-[var(--color-bronze,#BF9270)]/35 hover:border-[var(--color-bronze,#BF9270)]/65 focus:border-[var(--color-bronze-deep,#8C6447)]',
@@ -329,11 +344,11 @@ export function BookingWidget({ className }: BookingWidgetProps) {
                 <input
                   id={checkOutId}
                   type="date"
-                  min={todayStr}
+                  min={minCheckOutStr}
                   aria-invalid={errors.checkOut ? 'true' : 'false'}
                   aria-describedby={errors.checkOut ? checkOutErrorId : undefined}
                   className={cn(
-                    'h-11 w-full min-w-0 rounded-xl border bg-white/70 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze,#BF9270)]/35',
+                    'h-11 w-full min-w-0 max-w-full appearance-none rounded-xl border bg-white/70 px-3 text-sm text-[var(--color-brown,#352820)] [color-scheme:light] transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-[var(--color-bronze-deep,#8C6447)]/50',
                     errors.checkOut
                       ? 'border-[var(--color-bronze-deep,#8C6447)] bg-[var(--color-beige,#EDCDBB)]/30'
                       : 'border-[var(--color-bronze,#BF9270)]/35 hover:border-[var(--color-bronze,#BF9270)]/65 focus:border-[var(--color-bronze-deep,#8C6447)]',
@@ -406,13 +421,13 @@ export function BookingWidget({ className }: BookingWidgetProps) {
               />
 
               {/* Submit Action */}
-              <div className="min-w-0 sm:flex sm:items-end md:flex md:items-end lg:block lg:pt-[1.375rem]">
+              <div className="min-w-0 sm:flex sm:items-end md:flex md:items-end xl:block xl:pt-[1.375rem]">
                 <Button
                   type="submit"
                   variant="primary"
                   size="md"
                   leftIcon={<Search className="h-4 w-4" />}
-                  className="h-11 w-full px-5 tracking-[0.1em] lg:w-auto xl:px-6"
+                  className="h-11 w-full px-5 tracking-[0.1em] xl:w-auto xl:px-6"
                 >
                   Search Availability
                 </Button>

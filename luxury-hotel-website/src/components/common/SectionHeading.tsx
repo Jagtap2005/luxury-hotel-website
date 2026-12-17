@@ -10,6 +10,7 @@ export interface SectionHeadingProps {
   align?: SectionHeadingAlign
   className?: string
   as?: SectionHeadingLevel
+  headingId?: string
 }
 
 const HEADING_SIZE_CLASSES: Record<SectionHeadingLevel, string> = {
@@ -20,7 +21,7 @@ const HEADING_SIZE_CLASSES: Record<SectionHeadingLevel, string> = {
 
 /**
  * Editorial section header pairing Cormorant Garamond display typography
- * with a muted bronze eyebrow and readable Manrope subtitle.
+ * with a deep-bronze eyebrow and readable Manrope subtitle.
  */
 export function SectionHeading({
   title,
@@ -29,6 +30,7 @@ export function SectionHeading({
   align = 'left',
   className,
   as: HeadingTag = 'h2',
+  headingId,
 }: SectionHeadingProps) {
   const isCentered = align === 'center'
 
@@ -43,21 +45,28 @@ export function SectionHeading({
       {eyebrow ? (
         <span
           className={cn(
-            'inline-flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.22em] text-[var(--color-bronze,#BF9270)]',
+            'inline-flex items-center gap-3 font-sans text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-bronze-deep,#8C6447)] sm:tracking-[0.22em]',
             isCentered && 'justify-center',
           )}
         >
-          <span className="h-px w-6 bg-[var(--color-bronze,#BF9270)]/55" aria-hidden="true" />
+          <span
+            className="h-px w-4 shrink-0 bg-[var(--color-bronze,#BF9270)]/55 sm:w-6"
+            aria-hidden="true"
+          />
           <span>{eyebrow}</span>
           {isCentered ? (
-            <span className="h-px w-6 bg-[var(--color-bronze,#BF9270)]/55" aria-hidden="true" />
+            <span
+              className="h-px w-4 shrink-0 bg-[var(--color-bronze,#BF9270)]/55 sm:w-6"
+              aria-hidden="true"
+            />
           ) : null}
         </span>
       ) : null}
 
       <HeadingTag
+        id={headingId}
         className={cn(
-          'font-display font-normal text-[var(--color-brown,#352820)]',
+          'font-display font-medium text-[var(--color-brown,#352820)]',
           HEADING_SIZE_CLASSES[HeadingTag],
         )}
       >

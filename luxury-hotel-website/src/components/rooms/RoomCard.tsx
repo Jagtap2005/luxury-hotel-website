@@ -12,6 +12,15 @@ export interface RoomCardProps {
   bookingQueryString?: string
 }
 
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/hero-resort.jpg': { width: 1344, height: 756 },
+  '/images/intro-sanctuary.jpg': { width: 864, height: 1152 },
+}
+
+function getRoomImageDimensions(src: string): { width: number; height: number } {
+  return IMAGE_DIMENSIONS[src] ?? { width: 1152, height: 864 }
+}
+
 /**
  * Glassmorphic room catalog card displaying editorial imagery, indicative demo pricing,
  * key room specifications, and modal / booking actions.
@@ -21,6 +30,7 @@ export function RoomCard({ room, onViewDetails, bookingQueryString }: RoomCardPr
   const [failedImageSrc, setFailedImageSrc] = useState<string | null>(null)
 
   const imageError = failedImageSrc === room.image
+  const imageDimensions = getRoomImageDimensions(room.image)
   const normalizedQuery = bookingQueryString?.replace(/^[?&]+/, '') ?? ''
   const bookingHref = `/booking?room=${encodeURIComponent(room.slug)}${
     normalizedQuery ? `&${normalizedQuery}` : ''
@@ -32,7 +42,6 @@ export function RoomCard({ room, onViewDetails, bookingQueryString }: RoomCardPr
 
   return (
     <motion.div
-      layout={!shouldReduceMotion}
       whileHover={shouldReduceMotion ? undefined : { y: -6 }}
       transition={
         shouldReduceMotion
@@ -56,10 +65,13 @@ export function RoomCard({ room, onViewDetails, bookingQueryString }: RoomCardPr
               <img
                 src={room.image}
                 alt={room.imageAlt}
+                width={imageDimensions.width}
+                height={imageDimensions.height}
                 loading="lazy"
+                decoding="async"
                 onError={() => setFailedImageSrc(room.image)}
                 className={cn(
-                  'h-full w-full object-cover object-center',
+                  'h-full w-full object-cover object-center motion-reduce:transition-none motion-reduce:transform-none',
                   !shouldReduceMotion &&
                     'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]',
                 )}
@@ -134,7 +146,7 @@ export function RoomCard({ room, onViewDetails, bookingQueryString }: RoomCardPr
             </div>
 
             {/* Balanced action buttons */}
-            <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               <Button
                 type="button"
                 variant="outline"

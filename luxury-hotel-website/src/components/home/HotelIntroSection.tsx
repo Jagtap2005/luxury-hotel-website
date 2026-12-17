@@ -39,10 +39,10 @@ export function HotelIntroSection() {
       id="hotel-introduction"
       data-reveal-section
       aria-label="Hotel introduction"
-      className="relative scroll-mt-24 py-20 sm:py-28 lg:py-32"
+      className="relative scroll-mt-24 py-14 sm:py-20 lg:py-20"
     >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
           {/* Left editorial narrative column */}
           <div className="flex flex-col items-start gap-7 lg:col-span-5">
             <div data-reveal-item>
@@ -91,17 +91,18 @@ export function HotelIntroSection() {
               data-reveal-item
               className="relative overflow-hidden rounded-[2rem] border border-[var(--glass-border-warm,rgba(191,146,112,0.28))] bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/70 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60 shadow-[var(--shadow-soft)]"
             >
-              <div
-                data-parallax-media
-                className="aspect-[4/4.6] w-full sm:aspect-[16/11] lg:aspect-[5/5.4]"
-              >
+              <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:aspect-[16/11] lg:max-h-[450px]">
                 {!imageError ? (
                   <img
                     src="/images/intro-sanctuary.jpg"
                     alt="Sunlit architectural courtyard placeholder with warm ivory stonework, still water reflection, and natural linen seating"
+                    width={864}
+                    height={1152}
                     loading="lazy"
+                    decoding="async"
+                    data-parallax-media=""
                     onError={() => setImageError(true)}
-                    className="h-full w-full scale-[1.04] object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="relative -top-[7%] h-[114%] w-full object-cover object-center will-change-transform"
                   />
                 ) : (
                   <div
@@ -128,7 +129,7 @@ export function HotelIntroSection() {
               data-reveal-item
               whileHover={shouldReduceMotion ? undefined : { y: -4 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 mx-4 -mt-12 sm:mx-0 sm:ml-auto sm:-mt-20 sm:max-w-md lg:-ml-8 lg:mr-6"
+              className="relative z-10 mx-4 -mt-10 sm:mx-0 sm:ml-auto sm:-mt-14 sm:max-w-md lg:-ml-8 lg:mr-6"
             >
               <GlassPanel
                 as="aside"

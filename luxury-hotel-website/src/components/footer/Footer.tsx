@@ -68,7 +68,7 @@ export function Footer() {
           <div className="space-y-5 lg:col-span-4 lg:pr-6">
             <Link
               to="/"
-              className="inline-block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-bronze,#BF9270)]"
+              className="inline-block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-bronze-deep,#8C6447)]"
             >
               <BrandLogo
                 brandName={SITE_CONFIG.brandName}
@@ -85,12 +85,12 @@ export function Footer() {
             <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-[var(--color-bronze-deep,#8C6447)] uppercase">
               Explore
             </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-0.5 text-sm lg:mt-5 lg:space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="inline-flex items-center text-[var(--color-brown,#352820)]/85 transition-colors duration-200 hover:text-[var(--color-bronze-deep,#8C6447)]"
+                    className="inline-flex min-h-11 items-center py-2 text-[var(--color-brown,#352820)]/85 transition-colors duration-200 hover:text-[var(--color-bronze-deep,#8C6447)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bronze-deep,#8C6447)] motion-reduce:transition-none lg:min-h-0 lg:py-0.5"
                   >
                     {link.label}
                   </Link>
@@ -104,12 +104,12 @@ export function Footer() {
             <h2 className="font-sans text-xs font-semibold tracking-[0.2em] text-[var(--color-bronze-deep,#8C6447)] uppercase">
               Experiences
             </h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-4 space-y-0.5 text-sm lg:mt-5 lg:space-y-2.5">
               {experienceLinks.map((link) => (
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="inline-flex items-center text-[var(--color-brown,#352820)]/85 transition-colors duration-200 hover:text-[var(--color-bronze-deep,#8C6447)]"
+                    className="inline-flex min-h-11 items-center py-2 text-[var(--color-brown,#352820)]/85 transition-colors duration-200 hover:text-[var(--color-bronze-deep,#8C6447)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bronze-deep,#8C6447)] motion-reduce:transition-none lg:min-h-0 lg:py-0.5"
                   >
                     {link.label}
                   </Link>
@@ -154,23 +154,40 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="mt-6 flex items-center gap-3">
-              {SITE_CONFIG.socials.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.href}
-                  aria-label={social.ariaLabel}
-                  title={social.label}
-                  className={cn(
-                    'inline-flex h-9 w-9 items-center justify-center rounded-full',
-                    'border border-[var(--color-bronze,#BF9270)]/35 bg-white/45',
-                    'text-[var(--color-brown,#352820)] backdrop-blur-sm',
-                    'transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-bronze,#BF9270)] hover:bg-white/75',
-                  )}
-                >
-                  <SocialIcon id={social.id} />
-                </a>
-              ))}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {SITE_CONFIG.socials.map((social) => {
+                const isPlaceholderHref = social.href.startsWith('#')
+
+                return (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    aria-label={
+                      isPlaceholderHref
+                        ? `${social.ariaLabel} (placeholder link — not yet configured)`
+                        : social.ariaLabel
+                    }
+                    aria-disabled={isPlaceholderHref || undefined}
+                    title={
+                      isPlaceholderHref
+                        ? `${social.label} — Editable Placeholder (configure URL in siteConfig.ts)`
+                        : social.label
+                    }
+                    onClick={isPlaceholderHref ? (event) => event.preventDefault() : undefined}
+                    className={cn(
+                      'inline-flex h-11 w-11 items-center justify-center rounded-full',
+                      'border border-[var(--color-bronze,#BF9270)]/35 bg-white/45',
+                      'text-[var(--color-brown,#352820)] backdrop-blur-sm',
+                      'transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bronze-deep,#8C6447)] motion-reduce:transition-none',
+                      isPlaceholderHref
+                        ? 'cursor-default opacity-80'
+                        : 'hover:-translate-y-0.5 hover:border-[var(--color-bronze,#BF9270)] hover:bg-white/75 motion-reduce:hover:translate-y-0',
+                    )}
+                  >
+                    <SocialIcon id={social.id} />
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>
@@ -179,23 +196,23 @@ export function Footer() {
         <div
           className={cn(
             'mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-bronze,#BF9270)]/25 pt-7',
-            'text-xs text-[var(--color-brown,#352820)]/70 sm:flex-row sm:items-center',
+            'text-xs text-[var(--color-brown,#352820)]/85 sm:flex-row sm:items-center',
           )}
         >
           <p>{copyrightText}</p>
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <Link
               to="/rooms"
-              className="transition-colors duration-200 hover:text-[var(--color-brown,#352820)]"
+              className="inline-flex min-h-11 items-center py-2 transition-colors duration-200 hover:text-[var(--color-brown,#352820)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bronze-deep,#8C6447)] motion-reduce:transition-none lg:min-h-0 lg:py-0.5"
             >
               Reservations
             </Link>
-            <span aria-hidden="true" className="text-[var(--color-bronze,#BF9270)]/60">
+            <span aria-hidden="true" className="text-[var(--color-bronze-deep,#8C6447)]/70">
               ·
             </span>
             <Link
               to="/contact"
-              className="transition-colors duration-200 hover:text-[var(--color-brown,#352820)]"
+              className="inline-flex min-h-11 items-center py-2 transition-colors duration-200 hover:text-[var(--color-brown,#352820)] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-bronze-deep,#8C6447)] motion-reduce:transition-none lg:min-h-0 lg:py-0.5"
             >
               Concierge Enquiry
             </Link>

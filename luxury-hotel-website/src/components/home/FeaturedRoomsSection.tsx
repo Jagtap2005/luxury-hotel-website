@@ -47,15 +47,18 @@ function RoomPreviewCard({ room }: RoomPreviewCardProps) {
           className="group flex h-full flex-col overflow-hidden border-[var(--glass-border-warm,rgba(191,146,112,0.28))] hover:border-[var(--color-bronze,#BF9270)]/55"
         >
           {/* Rounded editorial image frame */}
-          <div className="relative p-3 pb-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
+          <div className="relative p-3 pb-0 sm:p-3.5 sm:pb-0">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-gradient-to-br from-[var(--color-beige,#EDCDBB)]/75 via-[var(--color-ivory,#FFEDDD)] to-[var(--color-peach,#E3B7A0)]/60">
               {!imageError ? (
                 <img
                   src={room.image}
                   alt={room.imageAlt}
+                  width={1152}
+                  height={864}
                   loading="lazy"
+                  decoding="async"
                   onError={() => setImageError(true)}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
                 />
               ) : (
                 <div
@@ -79,17 +82,17 @@ function RoomPreviewCard({ room }: RoomPreviewCardProps) {
           </div>
 
           {/* Card body */}
-          <div className="flex flex-1 flex-col justify-between gap-5 p-6">
-            <div className="flex flex-col gap-3">
+          <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+            <div className="flex flex-col gap-2.5">
               <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-bronze-deep,#8C6447)]">
                 {room.category}
               </span>
 
-              <h3 className="font-display text-2xl font-normal leading-snug text-[var(--color-brown,#352820)] sm:text-[1.75rem]">
+              <h3 className="font-display text-2xl font-medium leading-snug tracking-[-0.01em] text-[var(--color-brown,#352820)]">
                 {room.title}
               </h3>
 
-              <p className="font-sans text-sm leading-relaxed text-[var(--ink-secondary,#6E5647)]">
+              <p className="line-clamp-3 font-sans text-sm leading-relaxed text-[var(--ink-secondary,#6E5647)]">
                 {room.description}
               </p>
             </div>
@@ -141,10 +144,10 @@ export function FeaturedRoomsSection() {
       id="featured-rooms"
       data-reveal-section
       aria-label="Featured Suites and Villas"
-      className="relative py-20 sm:py-28"
+      className="relative py-14 sm:py-20 lg:py-20"
     >
       <Container>
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-6 md:mb-10 md:flex-row md:items-end">
           <div data-reveal-item>
             <SectionHeading
               as="h2"
