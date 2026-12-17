@@ -1,0 +1,122 @@
+[
+  {
+    "id": "arch-limestone-arrival",
+    "title": "Sunlit Limestone Courtyard",
+    "caption": "Illustrative placeholder frame showcasing warm stone arches, shaded walkways, and a calm sense of arrival.",
+    "category": "Architecture",
+    "span": "featured",
+    "image": "/images/hero-resort.jpg",
+    "alt": "Illustrative view of a sunlit limestone resort courtyard framed by warm architectural arches and landscaped greenery",
+    "isPlaceholder": true
+  },
+  {
+    "id": "rooms-ivory-suite",
+    "title": "Ivory Linen Sanctuary",
+    "caption": "Replaceable interior study highlighting soft daylight, natural timber joinery, and quiet tactile calm.",
+    "category": "Rooms & Suites",
+    "span": "standard",
+    "image": "/images/room-ivory-suite.jpg",
+    "alt": "Illustrative suite interior dressed in warm ivory linens, tailored upholstery, and natural oak finishes",
+    "isPlaceholder": true
+  },
+  {
+    "id": "dining-candlelit-salon",
+    "title": "Warm Timber Dining Salon",
+    "caption": "Illustrative dining mood capturing intimate evening tables, soft amber light, and unhurried seasonal hospitality.",
+    "category": "Dining",
+    "span": "standard",
+    "image": "/images/facility-dining.jpg",
+    "alt": "Illustrative restaurant dining room with handcrafted wood tables, warm pendant lighting, and calm evening ambience",
+    "isPlaceholder": true
+  },
+  {
+    "id": "nature-reflection-pool",
+    "title": "Reflective Water Terrace",
+    "caption": "Replaceable outdoor frame imagining still water decks bordered by palms, travertine stone, and open sky.",
+    "category": "Nature",
+    "span": "wide",
+    "image": "/images/facility-pool.jpg",
+    "alt": "Illustrative poolside terrace with tranquil reflective water, stone lounging decks, and lush tropical foliage",
+    "isPlaceholder": true
+  },
+  {
+    "id": "arch-sanctuary-colonnade",
+    "title": "Open-Air Lounge Pavilion",
+    "caption": "Illustrative architectural study pairing breezy colonnades with warm sand-toned textures and garden sightlines.",
+    "category": "Architecture",
+    "span": "standard",
+    "image": "/images/intro-sanctuary.jpg",
+    "alt": "Illustrative open-air sanctuary lounge featuring pale stone surfaces and views across serene resort gardens",
+    "isPlaceholder": true
+  },
+  {
+    "id": "weddings-lantern-pavilion",
+    "title": "Lantern Celebration Pavilion",
+    "caption": "Replaceable gathering concept illustrating warm evening drapery, lantern glow, and intimate ceremony staging.",
+    "category": "Weddings & Events",
+    "span": "tall",
+    "image": "/images/events-pavilion.jpg",
+    "alt": "Illustrative garden pavilion prepared for an evening wedding celebration under soft warm lantern light",
+    "isPlaceholder": true
+  },
+  {
+    "id": "rooms-horizon-penthouse",
+    "title": "Horizon Terrace Penthouse",
+    "caption": "Illustrative suite study framing expansive terrace views, bronze accents, and golden-hour residential warmth.",
+    "category": "Rooms & Suites",
+    "span": "featured",
+    "image": "/images/room-horizon-penthouse.jpg",
+    "alt": "Illustrative penthouse living suite opening toward a bright horizon terrace with warm bronze and stone accents",
+    "isPlaceholder": true
+  },
+  {
+    "id": "nature-botanical-villa",
+    "title": "Botanical Garden Retreat",
+    "caption": "Replaceable landscape study evoking quiet garden pathways, filtered leaf shade, and private veranda stillness.",
+    "category": "Nature",
+    "span": "standard",
+    "image": "/images/room-garden-villa.jpg",
+    "alt": "Illustrative garden villa terrace surrounded by manicured greenery, natural stone paving, and soft morning shade",
+    "isPlaceholder": true
+  },
+  {
+    "id": "dining-twilight-terrace",
+    "title": "Twilight Aperitif Court",
+    "caption": "Illustrative dusk frame envisioning candlelit conversations, coastal breezes, and golden evening silhouettes.",
+    "category": "Dining",
+    "span": "standard",
+    "image": "/images/cta-twilight.jpg",
+    "alt": "Illustrative twilight courtyard glowing with warm architectural lighting arranged for evening hospitality",
+    "isPlaceholder": true
+  },
+  {
+    "id": "rooms-courtyard-alcove",
+    "title": "Courtyard Suite Alcove",
+    "caption": "Replaceable accommodation preview focusing on serene bedding, lime-washed walls, and soft morning shadows.",
+    "category": "Rooms & Suites",
+    "span": "standard",
+    "image": "/images/room-deluxe-courtyard.jpg",
+    "alt": "Illustrative courtyard guest room with textured plaster walls, crisp ivory bedding, and gentle natural light",
+    "isPlaceholder": true
+  },
+  {
+    "id": "arch-stone-bathhouse",
+    "title": "Stillness Thermal Vaults",
+    "caption": "Illustrative wellness architecture study combining monolithic travertine, calm water, and diffused daylight.",
+    "category": "Architecture",
+    "span": "standard",
+    "image": "/images/facility-spa.jpg",
+    "alt": "Illustrative stone thermal spa interior illuminated by soft diffused light above serene water",
+    "isPlaceholder": true
+  },
+  {
+    "id": "weddings-twilight-soiree",
+    "title": "Private Oasis Reception",
+    "caption": "Replaceable celebration frame depicting an intimate private suite terrace styled for milestone gatherings.",
+    "category": "Weddings & Events",
+    "span": "wide",
+    "image": "/images/room-premium-oasis.jpg",
+    "alt": "Illustrative private oasis terrace suite arranged with warm ambient lighting for an intimate celebration",
+    "isPlaceholder": true
+  }
+]

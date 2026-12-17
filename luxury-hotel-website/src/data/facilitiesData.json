@@ -1,0 +1,158 @@
+{
+  "categories": [
+    {
+      "id": "wellness-relaxation",
+      "title": "Wellness & Relaxation",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "A tranquil concept space dedicated to restorative rituals, quiet reflection, and unhurried personal renewal.",
+      "detailedDescription": "Designed as an atmospheric placeholder for spa and sanctuary offerings, this category illustrates how holistic relaxation treatments, quiet lounge zones, and sensory wellness programs can be presented once finalized with the property.",
+      "tags": ["Restorative Concept", "Calm Atmosphere", "Configurable"],
+      "layout": "featured",
+      "image": "/images/facility-spa.jpg",
+      "imageAlt": "Serene spa sanctuary interior with warm stone textures and soft natural lighting",
+      "placeholderNote": "Illustrative wellness concept only. Final treatment menus, availability, and amenity details are configurable per property specifications.",
+      "isPlaceholder": true,
+      "linkedExperienceId": "experience-wellness"
+    },
+    {
+      "id": "dining-experiences",
+      "title": "Dining Experiences",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Warm, inviting culinary environments imagined for unhurried mornings, seasonal gatherings, and evening dining.",
+      "detailedDescription": "An adaptable placeholder showcasing how signature dining rooms, terrace seating, and curated culinary concepts can be introduced to guests while keeping menus, dining formats, and service styles fully customizable.",
+      "tags": ["Culinary Concept", "Evening Ambience", "Configurable"],
+      "layout": "standard",
+      "image": "/images/facility-dining.jpg",
+      "imageAlt": "Warmly lit luxury dining pavilion overlooking lush resort surroundings",
+      "placeholderNote": "Illustrative dining concept only. Menus, dining formats, and operating details are configurable placeholders.",
+      "isPlaceholder": true,
+      "linkedExperienceId": "experience-dining"
+    },
+    {
+      "id": "swimming-recreation",
+      "title": "Swimming & Recreation",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Sunlit poolside lounging and calm water-side leisure designed around effortless daytime relaxation.",
+      "detailedDescription": "A suggested leisure category representing poolside retreats, shaded cabanas, and outdoor recreation areas. Copy and highlights can be tailored to match the resort's finalized aquatic and leisure amenities.",
+      "tags": ["Leisure Concept", "Poolside Retreat", "Configurable"],
+      "layout": "standard",
+      "image": "/images/facility-pool.jpg",
+      "imageAlt": "Reflective resort swimming pool framed by sun loungers and tropical greenery",
+      "placeholderNote": "Illustrative pool and recreation concept only. Specific amenities and seasonal availability are configurable.",
+      "isPlaceholder": true,
+      "linkedExperienceId": "experience-recreation"
+    },
+    {
+      "id": "fitness-activities",
+      "title": "Fitness & Activities",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Thoughtfully paced movement and active lifestyle spaces crafted to complement a restorative stay.",
+      "detailedDescription": "This wide editorial card represents potential movement studios, guided wellness sessions, and personal fitness areas. All activity concepts remain open for customization to align with on-site facilities.",
+      "tags": ["Active Living", "Guided Movement", "Configurable"],
+      "layout": "wide",
+      "image": "/images/room-garden-villa.jpg",
+      "imageAlt": "Open-air pavilion surrounded by tranquil gardens suitable for quiet movement and wellness",
+      "placeholderNote": "Illustrative fitness and activities concept only. Equipment, programming, and schedules are configurable.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "guest-services",
+      "title": "Guest Services",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Attentive, discreet hospitality touchpoints intended to simplify arrivals, local discovery, and stay planning.",
+      "detailedDescription": "A placeholder category highlighting personalized arrival assistance, concierge guidance, and bespoke stay coordination—ready to be updated with the property's confirmed guest service offerings.",
+      "tags": ["Hospitality Concept", "Concierge Support", "Configurable"],
+      "layout": "standard",
+      "image": "/images/intro-sanctuary.jpg",
+      "imageAlt": "Welcoming sanctuary courtyard and arrival lounge bathed in warm afternoon light",
+      "placeholderNote": "Illustrative guest services concept only. Confirmed service offerings and protocols are configurable.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "business-meetings",
+      "title": "Business & Meetings",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Composed, light-filled settings envisioned for executive retreats, private discussions, and focused work.",
+      "detailedDescription": "Demonstrates how quiet meeting rooms, private work lounges, and corporate retreat support can be featured without fixed architectural or technical specifications until confirmed.",
+      "tags": ["Executive Concept", "Private Gatherings", "Configurable"],
+      "layout": "standard",
+      "image": "/images/hero-resort.jpg",
+      "imageAlt": "Architectural resort exterior set amidst serene landscaped grounds",
+      "placeholderNote": "Illustrative meetings concept only. Room configurations and technical provisions are configurable.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "outdoor-experiences",
+      "title": "Outdoor Experiences",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Scenic garden walks, open-air terraces, and quiet moments immersed in the surrounding natural landscape.",
+      "detailedDescription": "Highlights the connection between indoor comfort and outdoor serenity, offering a template for curated nature trails, sunset viewpoints, and open-air leisure experiences.",
+      "tags": ["Nature Concept", "Open-Air Living", "Configurable"],
+      "layout": "standard",
+      "image": "/images/room-premium-oasis.jpg",
+      "imageAlt": "Lush private terrace oasis surrounded by tropical foliage and soft sunlight",
+      "placeholderNote": "Illustrative outdoor experience concept only. Seasonal trails and excursions are configurable.",
+      "isPlaceholder": true
+    },
+    {
+      "id": "family-experiences",
+      "title": "Family Experiences",
+      "categoryBadge": "Suggested Category · Placeholder",
+      "shortDescription": "Welcoming shared spaces and thoughtful moments designed for multi-generational stays and relaxed togetherness.",
+      "detailedDescription": "A configurable showcase for family-oriented leisure, shared courtyard activities, and adaptable hospitality experiences designed to welcome guests of every generation comfortably.",
+      "tags": ["Shared Moments", "Multi-Generational", "Configurable"],
+      "layout": "wide",
+      "image": "/images/events-pavilion.jpg",
+      "imageAlt": "Spacious sunlit resort pavilion ideal for relaxed gatherings and family moments",
+      "placeholderNote": "Illustrative family experience concept only. Final programming and family amenities are configurable.",
+      "isPlaceholder": true
+    }
+  ],
+  "featuredExperiences": [
+    {
+      "id": "experience-wellness",
+      "eyebrow": "Featured Concept 01 · Configurable Placeholder",
+      "title": "A Sanctuary for Quiet Renewal",
+      "description": "Envisioned as a calm retreat away from the pace of daily life, this featured wellness concept showcases how serene treatment spaces, natural textures, and unhurried rituals can anchor the guest experience.",
+      "highlights": [
+        "Concept space for restorative spa rituals and quiet lounge moments",
+        "Warm architectural materials paired with soft, natural daylight",
+        "Customizable wellness themes adaptable to final property programming"
+      ],
+      "placeholderNote": "Placeholder narrative: all wellness offerings, rituals, and room details are illustrative concepts ready for property confirmation.",
+      "image": "/images/facility-spa.jpg",
+      "imageAlt": "Serene spa treatment room with warm organic finishes and soft ambient lighting",
+      "align": "image-left"
+    },
+    {
+      "id": "experience-dining",
+      "eyebrow": "Featured Concept 02 · Configurable Placeholder",
+      "title": "Thoughtful Culinary Gatherings",
+      "description": "Designed around warmth, conversation, and atmospheric comfort, this dining showcase illustrates how morning tables, relaxed afternoon refreshments, and candlelit evenings can be presented effortlessly.",
+      "highlights": [
+        "Adaptable indoor and terrace dining atmosphere for every part of the day",
+        "Editorial framing ready for seasonal menus and regional culinary stories",
+        "Flexible layout supporting intimate dinners or unhurried social tables"
+      ],
+      "placeholderNote": "Placeholder narrative: culinary concepts, menus, and service styles are illustrative examples pending property input.",
+      "image": "/images/facility-dining.jpg",
+      "imageAlt": "Elegant resort dining setting with warm lighting and panoramic greenery views",
+      "align": "image-right"
+    },
+    {
+      "id": "experience-recreation",
+      "eyebrow": "Featured Concept 03 · Configurable Placeholder",
+      "title": "Sunlit Leisure & Water-Side Calm",
+      "description": "Reflecting the effortless rhythm of resort living, this recreation concept pairs tranquil poolside lounging with open-air relaxation spaces crafted for slow afternoons in the sun or shade.",
+      "highlights": [
+        "Tranquil poolside atmosphere framed by greenery and shaded seating",
+        "Designed to highlight leisure decks, refreshment service, and outdoor calm",
+        "Easily tailored to reflect confirmed pool, recreation, and outdoor offerings"
+      ],
+      "placeholderNote": "Placeholder narrative: poolside and recreation details are configurable concepts subject to final property specifications.",
+      "image": "/images/facility-pool.jpg",
+      "imageAlt": "Tranquil resort pool deck with sun loungers and reflective water",
+      "align": "image-left"
+    }
+  ]
+}

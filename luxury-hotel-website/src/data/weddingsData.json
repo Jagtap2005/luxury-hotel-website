@@ -1,0 +1,186 @@
+{
+  "venues": [
+    {
+      "id": "grand-banquet-hall",
+      "slug": "grand-banquet-hall",
+      "categoryLabel": "Proposed Venue Category · Editable Placeholder",
+      "title": "Grand Banquet Hall",
+      "tagline": "Warm limestone architecture envisioned for formal receptions and evening galas.",
+      "description": "A proposed indoor celebration setting designed around soaring proportions, soft acoustic warmth, and customizable floor arrangements for seated dinners, ceremonial staging, and unhurried toasts.",
+      "atmosphereNote": "Proposed indoor sanctuary · Flexible floor layout concept",
+      "placeholderNote": "Editable placeholder concept — final dimensions, seating plans, and technical arrangements to be confirmed with the property.",
+      "image": "/images/events-pavilion.jpg",
+      "imageAlt": "Proposed Grand Banquet Hall celebration setting with warm lantern light and architectural columns"
+    },
+    {
+      "id": "wedding-gardens-lawns",
+      "slug": "wedding-gardens-lawns",
+      "categoryLabel": "Proposed Venue Category · Editable Placeholder",
+      "title": "Wedding Gardens & Lawns",
+      "tagline": "Sunlit botanical grounds imagined for open-air vows and twilight promenades.",
+      "description": "A proposed open-air garden setting framed by manicured greenery, natural stone pathways, and golden-hour light—envisioned for ceremonies, floral installations, and relaxed family gatherings.",
+      "atmosphereNote": "Proposed outdoor lawn · Golden-hour ceremony concept",
+      "placeholderNote": "Editable placeholder concept — seasonal weather plans, outdoor styling, and guest arrangements remain configurable.",
+      "image": "/images/hero-resort.jpg",
+      "imageAlt": "Proposed Wedding Gardens & Lawns setting surrounded by sunlit limestone arches and landscaped greenery"
+    },
+    {
+      "id": "poolside-celebrations",
+      "slug": "poolside-celebrations",
+      "categoryLabel": "Proposed Venue Category · Editable Placeholder",
+      "title": "Poolside Celebrations",
+      "tagline": "Reflective water terraces conceived for welcome cocktails and starlit soirees.",
+      "description": "A proposed terrace-and-water setting tailored for intimate pre-wedding evenings, sunset receptions, and lingering conversations beside warm limestone decks and soft ambient reflections.",
+      "atmosphereNote": "Proposed water-terrace setting · Twilight cocktail concept",
+      "placeholderNote": "Editable placeholder concept — terrace configuration, lighting ambience, and hospitality flow are illustrative only.",
+      "image": "/images/facility-pool.jpg",
+      "imageAlt": "Proposed Poolside Celebrations terrace overlooking serene water and warm stone cabanas"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "wedding-ceremonies",
+      "category": "Celebration Format · Editable Placeholder",
+      "title": "Wedding Ceremonies",
+      "description": "Configurable ceremony concepts thoughtfully paced from morning rituals and floral processions to heartfelt vows in sunlit or candlelit surroundings.",
+      "placeholderNote": "Proposed celebration format — traditions, timings, and staging are customizable.",
+      "image": "/images/events-pavilion.jpg",
+      "imageAlt": "Illustrative wedding ceremony pavilion adorned with warm evening drapery and soft light"
+    },
+    {
+      "id": "engagement-celebrations",
+      "category": "Celebration Format · Editable Placeholder",
+      "title": "Engagement Celebrations",
+      "description": "Intimate milestone gatherings designed for ring exchanges, curated tasting menus, and warm hospitality shared with closest family and friends.",
+      "placeholderNote": "Proposed celebration format — dining style and floral styling remain configurable.",
+      "image": "/images/facility-dining.jpg",
+      "imageAlt": "Illustrative engagement celebration dining setting with warm wood tables and candlelight"
+    },
+    {
+      "id": "reception-events",
+      "category": "Celebration Format · Editable Placeholder",
+      "title": "Reception Events",
+      "description": "Refined evening gala concepts pairing graceful table settings, unhurried multi-course hospitality, and ambient spaces for music and celebration.",
+      "placeholderNote": "Proposed celebration format — banquet layout and entertainment timing are illustrative.",
+      "image": "/images/cta-twilight.jpg",
+      "imageAlt": "Illustrative evening reception setting bathed in warm twilight architectural glow"
+    },
+    {
+      "id": "pre-wedding-functions",
+      "category": "Celebration Format · Editable Placeholder",
+      "title": "Pre-Wedding Functions",
+      "description": "Relaxed welcome lunches, festive sangeet or rehearsal evenings, and sunlit terrace gatherings conceived to bring both families together before the wedding day.",
+      "placeholderNote": "Proposed celebration format — multi-day itineraries and themes are fully adaptable.",
+      "image": "/images/facility-pool.jpg",
+      "imageAlt": "Illustrative pre-wedding poolside terrace arranged for daytime and sunset gatherings"
+    },
+    {
+      "id": "family-celebrations",
+      "category": "Celebration Format · Editable Placeholder",
+      "title": "Family Celebrations",
+      "description": "Quietly memorable settings for milestone anniversaries, vow renewals, and multi-generational dinners crafted with warm residential comfort.",
+      "placeholderNote": "Proposed celebration format — guest comforts and private dining touches are configurable.",
+      "image": "/images/intro-sanctuary.jpg",
+      "imageAlt": "Illustrative family celebration lounge overlooking serene sanctuary gardens"
+    }
+  ],
+  "venueHighlights": [
+    {
+      "id": "highlight-banquet",
+      "label": "Setting Concept 01 · Configurable Placeholder",
+      "title": "Grand Banquet Hall",
+      "description": "Envisioned as a climate-controlled architectural centerpiece adaptable for formal seated banquets, ceremonial stages, and evening receptions without weather constraints.",
+      "settingNote": "Proposed indoor venue · Configurable floor plan & lighting mood"
+    },
+    {
+      "id": "highlight-gardens",
+      "label": "Setting Concept 02 · Configurable Placeholder",
+      "title": "Wedding Gardens",
+      "description": "Envisioned as expansive botanical lawns suited to daytime ceremonies, open-air floral aisles, and golden-hour portraits framed by natural stone and greenery.",
+      "settingNote": "Proposed outdoor venue · Open-air ceremony & garden reception"
+    },
+    {
+      "id": "highlight-poolside",
+      "label": "Setting Concept 03 · Configurable Placeholder",
+      "title": "Poolside & Terrace Highlights",
+      "description": "Envisioned as tranquil water-edge decks tailored for sunset welcome receptions, pre-wedding cocktail hours, and relaxed late-evening gatherings under soft lantern light.",
+      "settingNote": "Proposed terrace venue · Twilight hospitality & waterside ambience"
+    }
+  ],
+  "corporateFormats": [
+    {
+      "id": "corporate-gatherings",
+      "category": "Configurable Format Placeholder",
+      "title": "Corporate Gatherings",
+      "description": "Proposed hospitality format for leadership dinners, seasonal team retreats, and partner appreciation evenings in serene private surroundings."
+    },
+    {
+      "id": "business-meetings",
+      "category": "Configurable Format Placeholder",
+      "title": "Business Meetings",
+      "description": "Configurable salon-style meeting concepts tailored for focused boardroom discussions, discreet client briefings, and calm daytime hospitality."
+    },
+    {
+      "id": "conferences",
+      "category": "Configurable Format Placeholder",
+      "title": "Conferences",
+      "description": "Adaptable multi-session gathering concepts designed around plenary presentations, breakout conversations, and curated refreshment intervals."
+    },
+    {
+      "id": "private-events",
+      "category": "Configurable Format Placeholder",
+      "title": "Private Events",
+      "description": "Discreet private dining and curated sanctuary buy-out concepts shaped for bespoke brand showcases, diplomatic hosting, and milestone soirées."
+    },
+    {
+      "id": "professional-celebrations",
+      "category": "Configurable Format Placeholder",
+      "title": "Professional Celebrations",
+      "description": "Refined evening celebration formats envisioned for company milestones, awards dinners, and commemorative galas with tailored culinary pacing."
+    }
+  ],
+  "gallery": [
+    {
+      "id": "weddings-gallery-pavilion",
+      "title": "Lantern Evening Pavilion",
+      "category": "Reception Concept · Placeholder",
+      "image": "/images/events-pavilion.jpg",
+      "imageAlt": "Proposed evening wedding pavilion illuminated by soft warm lanterns"
+    },
+    {
+      "id": "weddings-gallery-courtyard",
+      "title": "Sunlit Ceremony Courtyard",
+      "category": "Garden Arrival · Placeholder",
+      "image": "/images/hero-resort.jpg",
+      "imageAlt": "Proposed sunlit limestone courtyard framed for ceremony arrivals"
+    },
+    {
+      "id": "weddings-gallery-dining",
+      "title": "Candlelit Celebration Table",
+      "category": "Culinary Styling · Placeholder",
+      "image": "/images/facility-dining.jpg",
+      "imageAlt": "Proposed celebration dining table arranged with warm wood and ambient candlelight"
+    },
+    {
+      "id": "weddings-gallery-poolside",
+      "title": "Twilight Water Terrace",
+      "category": "Poolside Soirée · Placeholder",
+      "image": "/images/facility-pool.jpg",
+      "imageAlt": "Proposed poolside terrace prepared for twilight cocktail gatherings"
+    },
+    {
+      "id": "weddings-gallery-suite",
+      "title": "Bridal & Guest Sanctuary",
+      "category": "Guest Preparation · Placeholder",
+      "image": "/images/room-horizon-penthouse.jpg",
+      "imageAlt": "Proposed sunlit penthouse suite for bridal preparation and celebration stays"
+    },
+    {
+      "id": "weddings-gallery-spa",
+      "title": "Pre-Ceremony Calm Lounge",
+      "category": "Wellness Retreat · Placeholder",
+      "image": "/images/facility-spa.jpg",
+      "imageAlt": "Proposed tranquil stone spa lounge for pre-wedding relaxation"
+    }
+  ]
+}
